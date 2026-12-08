@@ -1,0 +1,35 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+\begin{axis}[
+    axis lines=middle,
+    xmin=-2.6, xmax=2.6,
+    ymin=-2.6, ymax=2.6,
+    xlabel={$x$},
+    ylabel={$y$},
+    xtick={-2,-1,1,2},
+    ytick={-2,-1,1,2},
+    width=8cm,
+    height=8cm,
+    enlargelimits=false,
+    color=myblack,
+    view={0}{90},
+]
+% Flow lines
+\foreach \r in {1,2}{
+  \addplot[domain=0:360, samples=100, mygray, dashed, smooth] ({\r*cos(x)}, {\r*sin(x)});
+}
+\addplot3[
+    quiver={
+        u={-0.18*y},
+        v={0.18*x},
+        w={0},
+    },
+    -stealth,
+    myblue,
+    samples=9,
+    samples y=9,
+    domain=-2:2,
+    domain y=-2:2,
+] (x,y,0);
+\end{axis}
+\end{tikzpicture}

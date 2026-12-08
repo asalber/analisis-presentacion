@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<script src="15-campos-vectoriales_files/libs/clipboard/clipboard.min.js"></script>
+<script src="15-campos-vectoriales_files/libs/quarto-html/tabby.min.js"></script>
+<script src="15-campos-vectoriales_files/libs/quarto-html/popper.min.js"></script>
+<script src="15-campos-vectoriales_files/libs/quarto-html/tippy.umd.min.js"></script>
+<link href="15-campos-vectoriales_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="15-campos-vectoriales_files/libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="15-campos-vectoriales_files/libs/quarto-html/quarto-syntax-highlighting-9de9f6925d305bcf5b7eb9351f368d06.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="15-campos-vectoriales_files/libs/quarto-contrib/fontawesome6-0.1.0/all.css" rel="stylesheet">
+<link href="15-campos-vectoriales_files/libs/quarto-contrib/fontawesome6-0.1.0/latex-fontsize.css" rel="stylesheet"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.9.38">
+
+  <meta name="author" content="Alfredo Sánchez Alberca &nbsp;   ">
+  <title>Campos vectoriales</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="15-campos-vectoriales_files/libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="15-campos-vectoriales_files/libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="15-campos-vectoriales_files/libs/revealjs/dist/theme/quarto-f7c6df09a6dedb3bdb62c1f916e1304f.css">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="15-campos-vectoriales_files/libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" class="center">
+      <img class="title-logo" src="img/logos/sticker.png" width="250" style="float:right">
+        <p class="subtitle">Análisis Matemático</p>
+      <h1 class="title">Campos vectoriales</h1>
+      <p class="author">Alfredo Sánchez Alberca &nbsp; <a href="mailto:asalber@ceu.es"><i class="fa-solid fa-envelope" aria-label="envelope"></i></a> <a href="https://twitter.com/aprendeconalf"><i class="fa-brands fa-twitter" aria-label="twitter"></i></a> <a href="https://aprendeconalf.es"><i class="fa-solid fa-home" aria-label="home"></i></a></p>
+        <p class="institute">Universidad CEU San Pablo</p>
+      
+  </section>
+<section>
+<section id="campos-vectoriales" class="title-slide slide level2 center">
+<h2>Campos vectoriales</h2>
+<div id="def-campo-vectorial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 1 (Campo vectorial)</strong></span> Un <em>campo vectorial</em> o <em>función vectorial de varias variables</em> es una función <span class="math inline">\(\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m\)</span> que asigna a cada punto <span class="math inline">\((x_1,\ldots,x_n)\in D\)</span> un vector</p>
+<p><span class="math display">\[
+\mathbf{F}(x_1,\ldots, x_n) = (F_1(x_1,\ldots,x_n), \ldots, F_m(x_1,\ldots,x_n))\in \mathbb{R}^m,
+\]</span></p>
+<p>donde <span class="math inline">\(F_i:D\subseteq \mathbb{R}^n\to \mathbb{R}\)</span>, <span class="math inline">\(i=1,\ldots,m\)</span>, son funciones de <span class="math inline">\(n\)</span> variables conocidas como <em>funciones componentes</em> o <em>funciones coordenadas</em> de <span class="math inline">\(\mathbf{F}\)</span>. El conjunto <span class="math inline">\(D\)</span> es el <em>dominio</em> del campo.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Así pues, un campo vectorial no es más que un vector de <span class="math inline">\(m\)</span> campos escalares, y muchas de sus propiedades se deducen de las propiedades de sus funciones componentes.</p>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Las funciones vectoriales de una variable real corresponden al caso <span class="math inline">\(n=1\)</span>, y las funciones de varias variables corresponden al caso <span class="math inline">\(m=1\)</span>.</p>
+</div>
+</div>
+</div>
+<p>En el plano <span class="math inline">\(\mathbf{F}:\mathbb{R}^2\to \mathbb{R}^2\)</span>, y en el espacio <span class="math inline">\(\mathbf{F}:\mathbb{R}^3\to \mathbb{R}^3\)</span>, siguiendo la notación habitual en Física, se suele escribir</p>
+<p><span class="math display">\[\begin{align*}
+\mathbf{F}(x,y) &amp;= P(x,y)\mathbf{i} + Q(x,y)\mathbf{j},\\
+\mathbf{F}(x,y,z) &amp;= P(x,y,z)\mathbf{i} + Q(x,y,z)\mathbf{j} + R(x,y,z)\mathbf{k}.
+\end{align*}\]</span></p>
+</section>
+<section class="slide level3">
+
+<div id="exm-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 1</strong></span> Un ejemplo conocido de campo vectorial es el gradiente de una función de varias variables. Por ejemplo, para la función <span class="math inline">\(f(x,y) = xy+\frac{x^2}{2}\)</span>, el gradiente es el campo vectorial</p>
+<p><span class="math display">\[
+\nabla f(x,y)=\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)=(x+y,x).
+\]</span></p>
+<p>Este campo vectorial nos da en cada punto del plano <span class="math inline">\((x,y)\)</span> la dirección de mayor crecimiento de <span class="math inline">\(f\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-campos-vectoriales-aplicados" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 2</strong></span> Veamos algunos ejemplos de campos vectoriales que aparecen en distintas disciplinas.</p>
+<ul>
+<li><p><strong>Campo gravitatorio</strong>. Según la <a href="https://es.wikipedia.org/wiki/Ley_de_gravitaci%C3%B3n_universal">ley de gravitación universal de Newton</a>, un objeto de masa <span class="math inline">\(M\)</span> situado en el origen de coordenadas atrae a otro objeto de masa <span class="math inline">\(m\)</span> situado en el punto <span class="math inline">\(\mathbf{r}=(x,y,z)\)</span> con una fuerza</p>
+<p><span class="math display">\[
+\mathbf{F}(x,y,z) = -\frac{GMm}{|\mathbf{r}|^3}\mathbf{r} = -\frac{GMm}{(x^2+y^2+z^2)^{3/2}}(x,y,z),
+\]</span></p>
+<p>donde <span class="math inline">\(G\)</span> es la constante de gravitación universal. Sus vectores apuntan siempre hacia el origen y su módulo, <span class="math inline">\(\frac{GMm}{|\mathbf{r}|^2}\)</span>, es inversamente proporcional al cuadrado de la distancia al origen. El campo eléctrico creado por una carga puntual tiene exactamente la misma forma (<a href="https://es.wikipedia.org/wiki/Ley_de_Coulomb">ley de Coulomb</a>).</p></li>
+</ul>
+</div>
+</section>
+<section class="slide level3">
+
+<ul>
+<li><p><strong>Campo de velocidades de un fluido</strong>. Si un fluido gira como un sólido rígido alrededor del eje <span class="math inline">\(Z\)</span> con velocidad angular constante <span class="math inline">\(\omega\)</span>, la velocidad de la partícula de fluido situada en el punto <span class="math inline">\((x,y,z)\)</span> es</p>
+<p><span class="math display">\[
+\mathbf{v}(x,y,z) = (-\omega y, \omega x, 0).
+\]</span></p></li>
+<li><p><strong>Sistema de demanda</strong>. En Economía, si las cantidades demandadas de dos bienes <span class="math inline">\(q_1\)</span> y <span class="math inline">\(q_2\)</span> dependen de los precios de ambos bienes <span class="math inline">\(p_1\)</span> y <span class="math inline">\(p_2\)</span>, el sistema de demanda es un campo vectorial <span class="math inline">\(\mathbf{Q}:\mathbb{R}^2\to \mathbb{R}^2\)</span>, por ejemplo</p>
+<p><span class="math display">\[
+\mathbf{Q}(p_1,p_2) = (q_1(p_1,p_2), q_2(p_1,p_2)) = (120 - 3p_1 + p_2, 80 + 2p_1 - 4p_2).
+\]</span></p></li>
+<li><p><strong>Cambio de coordenadas</strong>. La transformación que pasa de coordenadas polares a coordenadas cartesianas en el plano es el campo vectorial</p>
+<p><span class="math display">\[
+\mathbf{T}(r,\theta) = (r\cos(\theta), r\operatorname{sen}(\theta)).
+\]</span></p></li>
+</ul>
+</section></section>
+<section>
+<section id="representación-gráfica-de-campos-vectoriales" class="title-slide slide level2 center">
+<h2>Representación gráfica de campos vectoriales</h2>
+<p>Aunque un campo vectorial está formado por infinitos vectores, para darnos una idea aproximada de la forma que tiene el campo, podemos representar los vectores del campo en una muestra de puntos, dibujando el vector <span class="math inline">\(\mathbf{F}(x,y)\)</span> con origen en el punto <span class="math inline">\((x,y)\)</span>.</p>
+<div id="exm-representacion-grafica-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 3</strong></span> Para el campo vectorial <span class="math inline">\(\mathbf{F}(x,y)=(x+y,x)\)</span> podemos representar los vectores correspondientes a los puntos <span class="math inline">\((1,0),(0,1),(-1,0),(0,-1)\)</span>.</p>
+<div class="columns">
+<div class="column" style="width:40%;">
+<p><span class="math display">\[\begin{align*}
+\mathbf{F}(1,0) &amp;= (1, 1)\\
+\mathbf{F}(0,1) &amp;= (1, 0)\\
+\mathbf{F}(-1,0) &amp;= (-1, -1)\\
+\mathbf{F}(0,-1) &amp;= (-1, 0)
+\end{align*}\]</span></p>
+</div><div class="column" style="width:60%;">
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/campos-vectoriales/campo-vectorial.svg" width="350"></p>
+<figcaption>Representación gráfica de un campo vectorial.</figcaption>
+</figure>
+</div>
+</div></div>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Cuando se representa el campo en una malla de puntos, los vectores suelen escalarse para que no se solapen, de manera que lo que importa es su dirección y su longitud relativa.</p>
+<div id="exm-campos-radial-rotacional" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 4</strong></span> El campo vectorial <span class="math inline">\(\mathbf{F}(x,y)=(x,y)\)</span> asigna a cada punto su propio vector de posición, por lo que todos los vectores apuntan en dirección opuesta al origen y su longitud crece al alejarse de él. Se dice que es un <em>campo radial</em>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/campos-vectoriales/campo-radial.svg" width="350"></p>
+<figcaption>Campo radial <span class="math inline">\(\mathbf{F}(x,y)=(x,y)\)</span>.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Por otro lado, el campo <span class="math inline">\(\mathbf{G}(x,y)=(-y,x)\)</span> asigna a cada punto un vector perpendicular a su vector de posición, ya que <span class="math inline">\((x,y)\cdot(-y,x)=0\)</span>, y con el mismo módulo <span class="math inline">\(\sqrt{x^2+y^2}\)</span>. Este campo describe un movimiento de rotación en sentido antihorario alrededor del origen.</p>
+
+<img data-src="img/campos-vectoriales/campo-rotacional.svg" width="350" class="r-stretch quarto-figure-center"><p class="caption">Campo rotacional <span class="math inline">\(\mathbf{G}(x,y)=(-y,x)\)</span> y algunas de sus líneas de flujo.</p></section></section>
+<section>
+<section id="líneas-de-flujo" class="title-slide slide level2 center">
+<h2>Líneas de flujo</h2>
+<p>Si un campo vectorial <span class="math inline">\(\mathbf{F}\)</span> representa la velocidad de un fluido, resulta natural preguntarse qué trayectoria seguirá una partícula que se deja en el fluido.</p>
+<div id="def-linea-flujo" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 2 (Línea de flujo)</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}:D\subseteq\mathbb{R}^n\to \mathbb{R}^n\)</span>, una <em>línea de flujo</em> o <em>curva integral</em> de <span class="math inline">\(\mathbf{F}\)</span> es la trayectoria de una función vectorial <span class="math inline">\(\mathbf{r}(t)\)</span> tal que, para todo <span class="math inline">\(t\)</span>,</p>
+<p><span class="math display">\[
+\mathbf{r}'(t) = \mathbf{F}(\mathbf{r}(t)).
+\]</span></p>
+</div>
+<p>Es decir, el campo es tangente a las líneas de flujo en cada punto.</p>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>El cálculo de las líneas de flujo requiere resolver un sistema de ecuaciones diferenciales, pero en algunos casos sencillos es fácil comprobar que una trayectoria es una línea de flujo.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-lineas-flujo" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 5</strong></span> Para el campo rotacional <span class="math inline">\(\mathbf{G}(x,y)=(-y,x)\)</span>, la función vectorial <span class="math inline">\(\mathbf{r}(t)=(a\cos(t), a\operatorname{sen}(t))\)</span>, con <span class="math inline">\(a&gt;0\)</span>, cumple</p>
+<p><span class="math display">\[
+\mathbf{r}'(t) = (-a\operatorname{sen}(t), a\cos(t)) = \mathbf{G}(a\cos(t), a\operatorname{sen}(t)) = \mathbf{G}(\mathbf{r}(t)),
+\]</span></p>
+<p>por lo que las líneas de flujo de este campo son circunferencias centradas en el origen, recorridas en sentido antihorario.</p>
+<p>Del mismo modo, para el campo radial <span class="math inline">\(\mathbf{F}(x,y)=(x,y)\)</span>, la función vectorial <span class="math inline">\(\mathbf{r}(t)=(x_0e^t, y_0e^t)\)</span> cumple <span class="math inline">\(\mathbf{r}'(t)=(x_0e^t, y_0e^t)=\mathbf{F}(\mathbf{r}(t))\)</span>, por lo que sus líneas de flujo son semirrectas que salen del origen.</p>
+</div>
+</section></section>
+<section id="límites-y-continuidad-de-campos-vectoriales" class="title-slide slide level2 center">
+<h2>Límites y continuidad de campos vectoriales</h2>
+<div id="def-limite-campo-vectorial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 3 (Límite de un campo vectorial)</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m\)</span> y un punto <span class="math inline">\(\mathbf{a}\)</span> de acumulación de <span class="math inline">\(D\)</span>, se dice que el <em>límite</em> de <span class="math inline">\(\mathbf{F}\)</span> cuando <span class="math inline">\(\mathbf{x}\)</span> tiende a <span class="math inline">\(\mathbf{a}\)</span> es el vector <span class="math inline">\(\mathbf{L}\in\mathbb{R}^m\)</span>, y se escribe</p>
+<p><span class="math display">\[
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{L},
+\]</span></p>
+<p>si para cualquier <span class="math inline">\(\varepsilon&gt;0\)</span> existe un <span class="math inline">\(\delta&gt;0\)</span> tal que <span class="math inline">\(|\mathbf{F}(\mathbf{x})-\mathbf{L}|&lt;\varepsilon\)</span> para todo <span class="math inline">\(\mathbf{x}\in D\)</span> con <span class="math inline">\(0&lt;|\mathbf{x}-\mathbf{a}|&lt;\delta\)</span>.</p>
+</div>
+</section>
+
+<section>
+<section id="section" class="title-slide slide level2 center">
+<h2></h2>
+<div id="thm-limite-campo-vectorial-componentes" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 1</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}=(F_1,\ldots,F_m)\)</span> y un vector <span class="math inline">\(\mathbf{L}=(L_1,\ldots,L_m)\)</span>,</p>
+<p><span class="math display">\[
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{L} \Leftrightarrow \lim_{\mathbf{x}\to\mathbf{a}}F_i(\mathbf{x}) = L_i\quad \forall i=1,\ldots,m.
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-limite-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 6</strong></span> Calculemos el límite del campo vectorial <span class="math inline">\(\mathbf{F}(x,y) = \left(\frac{x^2y}{x^2+y^2}, e^{x+y}\right)\)</span> en el punto <span class="math inline">\((0,0)\)</span>. Para la primera componente se tiene</p>
+<p><span class="math display">\[
+0\leq \left|\frac{x^2y}{x^2+y^2}\right| = \frac{x^2}{x^2+y^2}|y| \leq |y| \xrightarrow{(x,y)\to(0,0)} 0,
+\]</span></p>
+<p>de manera que <span class="math inline">\(\lim_{(x,y)\to(0,0)} \frac{x^2y}{x^2+y^2} = 0\)</span>. Y para la segunda componente, como la función exponencial es continua, <span class="math inline">\(\lim_{(x,y)\to(0,0)} e^{x+y} = e^0 = 1\)</span>. Por tanto,</p>
+<p><span class="math display">\[
+\lim_{(x,y)\to(0,0)} \mathbf{F}(x,y) = (0, 1).
+\]</span></p>
+</div>
+</section></section>
+<section>
+<section id="section-1" class="title-slide slide level2 center">
+<h2></h2>
+<div id="def-campo-vectorial-continuo" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 4 (Campo vectorial continuo)</strong></span> Se dice que un campo vectorial <span class="math inline">\(\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m\)</span> es <em>continuo</em> en un punto <span class="math inline">\(\mathbf{a}\in D\)</span> si</p>
+<p><span class="math display">\[
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{F}(\mathbf{a}).
+\]</span></p>
+<p>Y se dice que <span class="math inline">\(\mathbf{F}\)</span> es continuo en <span class="math inline">\(D\)</span> si lo es en todos los puntos de <span class="math inline">\(D\)</span>.</p>
+</div>
+<p>Como consecuencia inmediata del <a href="#/thm-limite-campo-vectorial-componentes" class="quarto-xref">Teorema&nbsp;1</a> se tiene el siguiente resultado.</p>
+<div id="cor-continuidad-campo-vectorial-componentes" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corolario 1</strong></span> Un campo vectorial <span class="math inline">\(\mathbf{F}=(F_1,\ldots,F_m)\)</span> es continuo en <span class="math inline">\(\mathbf{a}\)</span> si y solo si todas sus funciones componentes <span class="math inline">\(F_1,\ldots,F_m\)</span> son continuas en <span class="math inline">\(\mathbf{a}\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-continuidad-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 7</strong></span> El campo vectorial</p>
+<p><span class="math display">\[
+\mathbf{F}(x,y) =
+\begin{cases}
+\left(\frac{x^2y}{x^2+y^2}, e^{x+y}\right) &amp; \mbox{si } (x,y)\neq (0,0)\\
+(0,1) &amp; \mbox{si } (x,y)=(0,0)
+\end{cases}
+\]</span></p>
+<p>es continuo en todo <span class="math inline">\(\mathbb{R}^2\)</span>, ya que sus componentes son continuas en todos los puntos distintos de <span class="math inline">\((0,0)\)</span> por ser cocientes y composiciones de funciones continuas con denominador no nulo, y en <span class="math inline">\((0,0)\)</span> el límite coincide con el valor del campo, como hemos visto en el ejemplo anterior.</p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>La suma de campos vectoriales continuos, el producto de un campo escalar continuo por un campo vectorial continuo, y la composición de campos vectoriales continuos son también continuos.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="derivadas-parciales-y-matriz-jacobiana" class="title-slide slide level2 center">
+<h2>Derivadas parciales y matriz jacobiana</h2>
+<div id="def-matriz-jacobiana" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 5 (Matriz jacobiana)</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}=(F_1,\ldots,F_m):D\subseteq\mathbb{R}^n\to\mathbb{R}^m\)</span> cuyas funciones componentes tienen derivadas parciales en el punto <span class="math inline">\(\mathbf{a}\in D\)</span>, se llama <em>matriz jacobiana</em> de <span class="math inline">\(\mathbf{F}\)</span> en <span class="math inline">\(\mathbf{a}\)</span> a la matriz <span class="math inline">\(m\times n\)</span></p>
+<p><span class="math display">\[
+J\mathbf{F}(\mathbf{a}) =
+\begin{pmatrix}
+\nabla F_1(\mathbf{a}) \\
+\vdots \\
+\nabla F_m(\mathbf{a})
+\end{pmatrix}
+=
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial x_1}(\mathbf{a}) &amp; \cdots &amp; \dfrac{\partial F_1}{\partial x_n}(\mathbf{a}) \\
+\vdots &amp; \ddots &amp; \vdots \\
+\dfrac{\partial F_m}{\partial x_1}(\mathbf{a}) &amp; \cdots &amp; \dfrac{\partial F_m}{\partial x_n}(\mathbf{a})
+\end{pmatrix}.
+\]</span></p>
+<p>Cuando <span class="math inline">\(n=m\)</span>, la matriz jacobiana es cuadrada y su determinante se llama <em>determinante jacobiano</em> o simplemente <em>jacobiano</em> de <span class="math inline">\(\mathbf{F}\)</span> en <span class="math inline">\(\mathbf{a}\)</span>, y también se denota</p>
+<p><span class="math display">\[
+\frac{\partial(F_1,\ldots,F_n)}{\partial(x_1,\ldots,x_n)}(\mathbf{a}) = \det(J\mathbf{F}(\mathbf{a})).
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>La matriz jacobiana unifica las derivadas que hemos estudiado hasta ahora:</p>
+<ul>
+<li>Si <span class="math inline">\(m=1\)</span>, es decir, <span class="math inline">\(f:\mathbb{R}^n\to\mathbb{R}\)</span> es un campo escalar, la matriz jacobiana es una matriz fila que coincide con el gradiente <span class="math inline">\(\nabla f\)</span>.</li>
+<li>Si <span class="math inline">\(n=1\)</span>, es decir, <span class="math inline">\(\mathbf{f}:\mathbb{R}\to\mathbb{R}^m\)</span> es una función vectorial de una variable real, la matriz jacobiana es una matriz columna que coincide con la derivada <span class="math inline">\(\mathbf{f}'(t)\)</span>.</li>
+<li>Si <span class="math inline">\(n=m=1\)</span>, la matriz jacobiana se reduce a la derivada <span class="math inline">\(f'(x)\)</span> de una función real de variable real.</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-matriz-jacobiana" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 8</strong></span> La matriz jacobiana del campo vectorial <span class="math inline">\(\mathbf{F}(x,y)=(x^2y, xe^y)\)</span> es</p>
+<p><span class="math display">\[
+J\mathbf{F}(x,y) =
+\begin{pmatrix}
+\dfrac{\partial}{\partial x}(x^2y) &amp; \dfrac{\partial}{\partial y}(x^2y) \\
+\dfrac{\partial}{\partial x}(xe^y) &amp; \dfrac{\partial}{\partial y}(xe^y)
+\end{pmatrix}
+=
+\begin{pmatrix}
+2xy &amp; x^2 \\
+e^y &amp; xe^y
+\end{pmatrix},
+\]</span></p>
+<p>y su jacobiano es <span class="math inline">\(\det(J\mathbf{F}(x,y)) = 2x^2ye^y - x^2e^y = x^2e^y(2y-1)\)</span>. En el punto <span class="math inline">\((1,0)\)</span> se tiene</p>
+<p><span class="math display">\[
+J\mathbf{F}(1,0) =
+\begin{pmatrix}
+0 &amp; 1 \\
+1 &amp; 1
+\end{pmatrix},
+\qquad
+\det(J\mathbf{F}(1,0)) = -1.
+\]</span></p>
+</div>
+</section></section>
+<section id="diferenciabilidad" class="title-slide slide level2 center">
+<h2>Diferenciabilidad</h2>
+<div id="def-campo-vectorial-diferenciable" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 6 (Campo vectorial diferenciable)</strong></span> Se dice que un campo vectorial <span class="math inline">\(\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^m\)</span> es <em>diferenciable</em> en un punto <span class="math inline">\(\mathbf{a}\)</span> interior de <span class="math inline">\(D\)</span> si existe una matriz <span class="math inline">\(A\)</span> de tamaño <span class="math inline">\(m\times n\)</span> tal que</p>
+<p><span class="math display">\[
+\lim_{\mathbf{h}\to\mathbf{0}} \frac{|\mathbf{F}(\mathbf{a}+\mathbf{h}) - \mathbf{F}(\mathbf{a}) - A\mathbf{h}|}{|\mathbf{h}|} = 0,
+\]</span></p>
+<p>donde <span class="math inline">\(\mathbf{h}\)</span> se considera como un vector columna. La aplicación lineal <span class="math inline">\(\mathbf{h}\mapsto A\mathbf{h}\)</span> se llama <em>diferencial</em> de <span class="math inline">\(\mathbf{F}\)</span> en <span class="math inline">\(\mathbf{a}\)</span>.</p>
+</div>
+</section>
+
+<section id="section-2" class="title-slide slide level2 center">
+<h2></h2>
+<div id="thm-diferenciabilidad-campo-vectorial-componentes" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 2</strong></span> Un campo vectorial <span class="math inline">\(\mathbf{F}=(F_1,\ldots,F_m)\)</span> es diferenciable en <span class="math inline">\(\mathbf{a}\)</span> si y solo si todas sus funciones componentes <span class="math inline">\(F_i\)</span> son diferenciables en <span class="math inline">\(\mathbf{a}\)</span>. En tal caso, la matriz <span class="math inline">\(A\)</span> de la definición anterior es la matriz jacobiana <span class="math inline">\(J\mathbf{F}(\mathbf{a})\)</span>.</p>
+</div>
+<div id="cor-diferenciabilidad-campo-vectorial" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corolario 2</strong></span> Si todas las derivadas parciales <span class="math inline">\(\frac{\partial F_i}{\partial x_j}\)</span> de un campo vectorial <span class="math inline">\(\mathbf{F}\)</span> existen y son continuas en un entorno de <span class="math inline">\(\mathbf{a}\)</span>, entonces <span class="math inline">\(\mathbf{F}\)</span> es diferenciable en <span class="math inline">\(\mathbf{a}\)</span>.</p>
+</div>
+<p>Un campo vectorial con derivadas parciales continuas en un conjunto abierto <span class="math inline">\(D\)</span> se dice que es <em>de clase <span class="math inline">\(C^1\)</span></em> en <span class="math inline">\(D\)</span>. Si además sus derivadas parciales de segundo orden son continuas, se dice que es <em>de clase <span class="math inline">\(C^2\)</span></em>, y así sucesivamente.</p>
+</section>
+
+<section id="section-3" class="title-slide slide level2 center">
+<h2></h2>
+<div id="prp-diferenciable-continuo" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposición 1</strong></span> Si un campo vectorial <span class="math inline">\(\mathbf{F}\)</span> es diferenciable en <span class="math inline">\(\mathbf{a}\)</span>, entonces es continuo en <span class="math inline">\(\mathbf{a}\)</span>.</p>
+</div>
+</section>
+
+<section>
+<section id="aproximación-lineal-de-un-campo-vectorial" class="title-slide slide level2 center">
+<h2>Aproximación lineal de un campo vectorial</h2>
+<p>La definición de diferenciabilidad nos dice que, para <span class="math inline">\(\mathbf{x}\)</span> cerca de <span class="math inline">\(\mathbf{a}\)</span>,</p>
+<p><span class="math display">\[
+\mathbf{F}(\mathbf{x}) \approx \mathbf{F}(\mathbf{a}) + J\mathbf{F}(\mathbf{a})(\mathbf{x}-\mathbf{a}),
+\]</span></p>
+<p>es decir, el campo vectorial se comporta localmente como una aplicación lineal (más una traslación), y la matriz de esa aplicación lineal es la matriz jacobiana.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-aproximacion-lineal-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 9</strong></span> Para el campo <span class="math inline">\(\mathbf{F}(x,y)=(x^2y, xe^y)\)</span> del <a href="#/exm-matriz-jacobiana" class="quarto-xref">Ejemplo&nbsp;8</a>, se tiene <span class="math inline">\(\mathbf{F}(1,0)=(0,1)\)</span>, de manera que la aproximación lineal de <span class="math inline">\(\mathbf{F}\)</span> en el punto <span class="math inline">\((1.1, -0.1)\)</span> es</p>
+<p><span class="math display">\[
+\mathbf{F}(1.1,-0.1) \approx
+\begin{pmatrix} 0 \\ 1 \end{pmatrix}
++
+\begin{pmatrix}
+0 &amp; 1 \\
+1 &amp; 1
+\end{pmatrix}
+\begin{pmatrix} 0.1 \\ -0.1 \end{pmatrix}
+=
+\begin{pmatrix} -0.1 \\ 1 \end{pmatrix},
+\]</span></p>
+<p>mientras que el valor exacto es <span class="math inline">\(\mathbf{F}(1.1,-0.1) = (-0.121, 0.9953\ldots)\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-jacobiana-demanda" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 10</strong></span> En el sistema de demanda del <a href="#/exm-campos-vectoriales-aplicados" class="quarto-xref">Ejemplo&nbsp;2</a>, <span class="math inline">\(\mathbf{Q}(p_1,p_2) = (120 - 3p_1 + p_2, 80 + 2p_1 - 4p_2)\)</span>, la matriz jacobiana es</p>
+<p><span class="math display">\[
+J\mathbf{Q}(p_1,p_2) =
+\begin{pmatrix}
+\dfrac{\partial q_1}{\partial p_1} &amp; \dfrac{\partial q_1}{\partial p_2} \\
+\dfrac{\partial q_2}{\partial p_1} &amp; \dfrac{\partial q_2}{\partial p_2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-3 &amp; 1 \\
+2 &amp; -4
+\end{pmatrix}.
+\]</span></p>
+<p>Los elementos de la diagonal son negativos, lo que indica que la demanda de cada bien disminuye al aumentar su propio precio. Los elementos fuera de la diagonal son positivos, lo que indica que al aumentar el precio de uno de los bienes aumenta la demanda del otro, es decir, se trata de <em>bienes sustitutivos</em>. Si fuesen negativos, se trataría de <em>bienes complementarios</em>.</p>
+</div>
+</section></section>
+<section>
+<section id="interpretación-geométrica-del-jacobiano" class="title-slide slide level2 center">
+<h2>Interpretación geométrica del jacobiano</h2>
+<p>Cuando <span class="math inline">\(\mathbf{F}:\mathbb{R}^2\to\mathbb{R}^2\)</span>, la aproximación lineal transforma un pequeño rectángulo de lados <span class="math inline">\(\Delta x\)</span> y <span class="math inline">\(\Delta y\)</span> con vértice en <span class="math inline">\(\mathbf{a}\)</span> en, aproximadamente, el paralelogramo generado por los vectores <span class="math inline">\(\frac{\partial \mathbf{F}}{\partial x}(\mathbf{a})\Delta x\)</span> y <span class="math inline">\(\frac{\partial \mathbf{F}}{\partial y}(\mathbf{a})\Delta y\)</span>, que son las columnas de la matriz jacobiana multiplicadas por <span class="math inline">\(\Delta x\)</span> y <span class="math inline">\(\Delta y\)</span> respectivamente. El área de este paralelogramo es <span class="math inline">\(|\det(J\mathbf{F}(\mathbf{a}))|\Delta x\Delta y\)</span>.</p>
+<div class="callout callout-important callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>El valor absoluto del jacobiano mide el factor por el que el campo multiplica las áreas (o los volúmenes, en <span class="math inline">\(\mathbb{R}^3\)</span>) en un entorno del punto, y su signo indica si el campo conserva o invierte la orientación.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-jacobiano-coordenadas-polares" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 11</strong></span> Para la transformación de coordenadas polares a cartesianas <span class="math inline">\(\mathbf{T}(r,\theta) = (r\cos(\theta), r\operatorname{sen}(\theta))\)</span>, se tiene</p>
+<p><span class="math display">\[
+\frac{\partial(x,y)}{\partial(r,\theta)} =
+\begin{vmatrix}
+\cos(\theta) &amp; -r\operatorname{sen}(\theta) \\
+\operatorname{sen}(\theta) &amp; r\cos(\theta)
+\end{vmatrix}
+= r\cos(\theta)^2 + r\operatorname{sen}(\theta)^2 = r.
+\]</span></p>
+<p>Esto explica el factor <span class="math inline">\(r\)</span> que aparece en las integrales dobles en coordenadas polares: un pequeño rectángulo de lados <span class="math inline">\(\Delta r\)</span> y <span class="math inline">\(\Delta \theta\)</span> en el plano <span class="math inline">\((r,\theta)\)</span> se transforma en un sector de corona de área aproximada <span class="math inline">\(r\,\Delta r\,\Delta\theta\)</span>, de modo que <span class="math inline">\(dA = r\,dr\,d\theta\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Del mismo modo, para la transformación de coordenadas esféricas a cartesianas en el espacio,</p>
+<p><span class="math display">\[
+\mathbf{T}(\rho,\theta,\varphi) = (\rho\operatorname{sen}(\varphi)\cos(\theta), \rho\operatorname{sen}(\varphi)\operatorname{sen}(\theta), \rho\cos(\varphi)),
+\]</span></p>
+<p>con <span class="math inline">\(\rho\geq 0\)</span>, <span class="math inline">\(\theta\in[0,2\pi)\)</span> y <span class="math inline">\(\varphi\in[0,\pi]\)</span>, puede comprobarse que el valor absoluto del jacobiano es <span class="math inline">\(\rho^2\operatorname{sen}(\varphi)\)</span>, por lo que el elemento de volumen en coordenadas esféricas es <span class="math inline">\(dV=\rho^2\operatorname{sen}(\varphi)\,d\rho\,d\theta\,d\varphi\)</span>.</p>
+</section></section>
+<section id="section-4" class="title-slide slide level2 center">
+<h2></h2>
+<div id="thm-cambio-variables-integrales-multiples" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 3 (Cambio de variables)</strong></span> Sea <span class="math inline">\(\mathbf{T}:U\subseteq\mathbb{R}^n\to\mathbb{R}^n\)</span> un campo vectorial de clase <span class="math inline">\(C^1\)</span> e inyectivo en una región <span class="math inline">\(S\subseteq U\)</span>, con jacobiano no nulo en el interior de <span class="math inline">\(S\)</span>, y sea <span class="math inline">\(R=\mathbf{T}(S)\)</span>. Si <span class="math inline">\(f\)</span> es una función continua en <span class="math inline">\(R\)</span>, entonces</p>
+<p><span class="math display">\[
+\int_R f(\mathbf{x})\,d\mathbf{x} = \int_S f(\mathbf{T}(\mathbf{u}))\,|\det(J\mathbf{T}(\mathbf{u}))|\,d\mathbf{u}.
+\]</span></p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Este teorema generaliza el método de sustitución de las integrales de una variable.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section>
+<section id="regla-de-la-cadena" class="title-slide slide level2 center">
+<h2>Regla de la cadena</h2>
+<div id="thm-regla-cadena-campos-vectoriales" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 4 (Regla de la cadena)</strong></span> Sean <span class="math inline">\(\mathbf{F}:U\subseteq\mathbb{R}^n\to\mathbb{R}^m\)</span> y <span class="math inline">\(\mathbf{G}:V\subseteq\mathbb{R}^m\to\mathbb{R}^p\)</span> dos campos vectoriales tales que <span class="math inline">\(\mathbf{F}(U)\subseteq V\)</span>. Si <span class="math inline">\(\mathbf{F}\)</span> es diferenciable en <span class="math inline">\(\mathbf{a}\)</span> y <span class="math inline">\(\mathbf{G}\)</span> es diferenciable en <span class="math inline">\(\mathbf{F}(\mathbf{a})\)</span>, entonces <span class="math inline">\(\mathbf{G}\circ\mathbf{F}\)</span> es diferenciable en <span class="math inline">\(\mathbf{a}\)</span> y</p>
+<p><span class="math display">\[
+J(\mathbf{G}\circ\mathbf{F})(\mathbf{a}) = J\mathbf{G}(\mathbf{F}(\mathbf{a}))\, J\mathbf{F}(\mathbf{a}).
+\]</span></p>
+</div>
+<p>La derivada de la composición es el producto de las derivadas, aunque ahora se trata de un producto de matrices.</p>
+</section>
+<section class="slide level3">
+
+<p>Escrita componente a componente, si <span class="math inline">\(z_k = G_k(y_1,\ldots,y_m)\)</span> e <span class="math inline">\(y_i = F_i(x_1,\ldots,x_n)\)</span>, la regla de la cadena dice que</p>
+<p><span class="math display">\[
+\frac{\partial z_k}{\partial x_j} = \frac{\partial z_k}{\partial y_1}\frac{\partial y_1}{\partial x_j} + \cdots + \frac{\partial z_k}{\partial y_m}\frac{\partial y_m}{\partial x_j},
+\]</span></p>
+<p>es decir, para derivar respecto de <span class="math inline">\(x_j\)</span> hay que sumar las contribuciones de todos los caminos a través de los cuales <span class="math inline">\(x_j\)</span> influye en <span class="math inline">\(z_k\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-regla-cadena-campos-vectoriales" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 12</strong></span> Sean <span class="math inline">\(\mathbf{F}(x,y) = (x+y, xy)\)</span> y <span class="math inline">\(\mathbf{G}(u,v) = (u^2-v, uv)\)</span>. Para calcular la matriz jacobiana de <span class="math inline">\(\mathbf{G}\circ\mathbf{F}\)</span> en el punto <span class="math inline">\((1,2)\)</span>, calculamos primero <span class="math inline">\(\mathbf{F}(1,2)=(3,2)\)</span> y las matrices jacobianas</p>
+<p><span class="math display">\[
+J\mathbf{F}(x,y) =
+\begin{pmatrix}
+1 &amp; 1 \\
+y &amp; x
+\end{pmatrix},
+\qquad
+J\mathbf{G}(u,v) =
+\begin{pmatrix}
+2u &amp; -1 \\
+v &amp; u
+\end{pmatrix}.
+\]</span></p>
+<p>Aplicando la regla de la cadena se tiene</p>
+<p><span class="math display">\[
+J(\mathbf{G}\circ\mathbf{F})(1,2) = J\mathbf{G}(3,2)\, J\mathbf{F}(1,2) =
+\begin{pmatrix}
+6 &amp; -1 \\
+2 &amp; 3
+\end{pmatrix}
+\begin{pmatrix}
+1 &amp; 1 \\
+2 &amp; 1
+\end{pmatrix}
+=
+\begin{pmatrix}
+4 &amp; 5 \\
+8 &amp; 5
+\end{pmatrix}.
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Podemos comprobar el resultado calculando directamente la composición</p>
+<p><span class="math display">\[
+(\mathbf{G}\circ\mathbf{F})(x,y) = ((x+y)^2 - xy, (x+y)xy) = (x^2+xy+y^2, x^2y+xy^2),
+\]</span></p>
+<p>cuya matriz jacobiana es</p>
+<p><span class="math display">\[
+J(\mathbf{G}\circ\mathbf{F})(x,y) =
+\begin{pmatrix}
+2x+y &amp; x+2y \\
+2xy+y^2 &amp; x^2+2xy
+\end{pmatrix},
+\]</span></p>
+<p>que en el punto <span class="math inline">\((1,2)\)</span> vale lo mismo.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-regla-cadena-coordenadas-polares" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 13</strong></span> Si <span class="math inline">\(z=f(x,y)\)</span> y expresamos <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span> en coordenadas polares, <span class="math inline">\(x=r\cos(\theta)\)</span> e <span class="math inline">\(y=r\operatorname{sen}(\theta)\)</span>, la regla de la cadena nos da</p>
+<p><span class="math display">\[\begin{align*}
+\frac{\partial z}{\partial r} &amp;= \frac{\partial z}{\partial x}\frac{\partial x}{\partial r} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial r} = \frac{\partial z}{\partial x}\cos(\theta) + \frac{\partial z}{\partial y}\operatorname{sen}(\theta),\\
+\frac{\partial z}{\partial \theta} &amp;= \frac{\partial z}{\partial x}\frac{\partial x}{\partial \theta} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial \theta} = -\frac{\partial z}{\partial x}r\operatorname{sen}(\theta) + \frac{\partial z}{\partial y}r\cos(\theta).
+\end{align*}\]</span></p>
+<p>Por ejemplo, si <span class="math inline">\(f(x,y)=x^2+y^2\)</span>, entonces</p>
+<p><span class="math display">\[\begin{align*}
+\frac{\partial z}{\partial r} &amp;= 2x\cos(\theta) + 2y\operatorname{sen}(\theta) = 2r\cos(\theta)^2+2r\operatorname{sen}(\theta)^2 = 2r, \\
+\frac{\partial z}{\partial \theta} &amp;= -2xr\operatorname{sen}(\theta) + 2yr\cos(\theta) = 0,
+\end{align*}\]</span></p>
+<p>lo que concuerda con que <span class="math inline">\(z = r^2\)</span> en coordenadas polares.</p>
+</div>
+</section></section>
+<section>
+<section id="teorema-de-la-función-inversa" class="title-slide slide level2 center">
+<h2>Teorema de la función inversa</h2>
+<div id="thm-funcion-inversa" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 5 (Teorema de la función inversa)</strong></span> Sea <span class="math inline">\(\mathbf{F}:U\subseteq\mathbb{R}^n\to\mathbb{R}^n\)</span> un campo vectorial de clase <span class="math inline">\(C^1\)</span> en un abierto <span class="math inline">\(U\)</span> y <span class="math inline">\(\mathbf{a}\in U\)</span> tal que</p>
+<p><span class="math display">\[
+\det(J\mathbf{F}(\mathbf{a}))\neq 0.
+\]</span></p>
+<p>Entonces existen un abierto <span class="math inline">\(V\subseteq U\)</span> que contiene a <span class="math inline">\(\mathbf{a}\)</span> y un abierto <span class="math inline">\(W\)</span> que contiene a <span class="math inline">\(\mathbf{F}(\mathbf{a})\)</span>, tales que <span class="math inline">\(\mathbf{F}:V\to W\)</span> es biyectiva y su inversa <span class="math inline">\(\mathbf{F}^{-1}:W\to V\)</span> es también de clase <span class="math inline">\(C^1\)</span>. Además,</p>
+<p><span class="math display">\[
+J\mathbf{F}^{-1}(\mathbf{F}(\mathbf{a})) = \left(J\mathbf{F}(\mathbf{a})\right)^{-1}.
+\]</span></p>
+</div>
+<div class="callout callout-important callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>El teorema de la función inversa es un resultado <em>local</em>: garantiza que el campo es invertible en un entorno del punto, pero no en todo su dominio. Por ejemplo, el campo <span class="math inline">\(\mathbf{F}(x,y)=(e^x\cos(y), e^x\operatorname{sen}(y))\)</span> tiene jacobiano <span class="math inline">\(e^{2x}\neq 0\)</span> en todo <span class="math inline">\(\mathbb{R}^2\)</span>, y sin embargo no es inyectivo, ya que <span class="math inline">\(\mathbf{F}(x,y)=\mathbf{F}(x,y+2\pi)\)</span>.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-funcion-inversa-coordenadas-polares" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 14</strong></span> La transformación de coordenadas polares <span class="math inline">\(\mathbf{T}(r,\theta)=(r\cos(\theta), r\operatorname{sen}(\theta))\)</span> tiene jacobiano <span class="math inline">\(r\)</span>, que es distinto de cero siempre que <span class="math inline">\(r&gt;0\)</span>. Por tanto, en un entorno de cualquier punto que no sea el origen, podemos expresar <span class="math inline">\(r\)</span> y <span class="math inline">\(\theta\)</span> como funciones de <span class="math inline">\(x\)</span> e <span class="math inline">\(y\)</span>, y la matriz jacobiana de esta inversa es</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+\dfrac{\partial r}{\partial x} &amp; \dfrac{\partial r}{\partial y} \\
+\dfrac{\partial \theta}{\partial x} &amp; \dfrac{\partial \theta}{\partial y}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos(\theta) &amp; -r\operatorname{sen}(\theta) \\
+\operatorname{sen}(\theta) &amp; r\cos(\theta)
+\end{pmatrix}^{-1}
+=
+\begin{pmatrix}
+\cos(\theta) &amp; \operatorname{sen}(\theta) \\
+-\dfrac{\operatorname{sen}(\theta)}{r} &amp; \dfrac{\cos(\theta)}{r}
+\end{pmatrix}.
+\]</span></p>
+<p>Así, por ejemplo, <span class="math inline">\(\frac{\partial \theta}{\partial x} = -\frac{\operatorname{sen}(\theta)}{r} = -\frac{y}{x^2+y^2}\)</span>, que es lo mismo que se obtiene derivando directamente <span class="math inline">\(\theta = \operatorname{arctg}\left(\frac{y}{x}\right)\)</span> en el semiplano <span class="math inline">\(x&gt;0\)</span>. Obsérvese que hemos calculado las derivadas de la inversa sin necesidad de conocer su expresión explícita.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-funcion-inversa-demanda" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 15</strong></span> En el sistema de demanda del <a href="#/exm-jacobiana-demanda" class="quarto-xref">Ejemplo&nbsp;10</a>, el jacobiano es <span class="math inline">\(\det(J\mathbf{Q}) = (-3)(-4) - 1\cdot 2 = 10\neq 0\)</span>, de manera que los precios pueden expresarse como funciones de las cantidades demandadas, lo que en Economía se conoce como <em>sistema de demanda inversa</em>. Su matriz jacobiana es</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+\dfrac{\partial p_1}{\partial q_1} &amp; \dfrac{\partial p_1}{\partial q_2} \\
+\dfrac{\partial p_2}{\partial q_1} &amp; \dfrac{\partial p_2}{\partial q_2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-3 &amp; 1 \\
+2 &amp; -4
+\end{pmatrix}^{-1}
+= \frac{1}{10}
+\begin{pmatrix}
+-4 &amp; -1 \\
+-2 &amp; -3
+\end{pmatrix},
+\]</span></p>
+<p>lo que indica, por ejemplo, que para vender una unidad más del primer bien, manteniendo la cantidad vendida del segundo, hay que reducir su precio en <span class="math inline">\(0.4\)</span> unidades monetarias y el precio del segundo bien en <span class="math inline">\(0.2\)</span>.</p>
+</div>
+</section></section>
+<section id="teorema-de-la-función-implícita" class="title-slide slide level2 center">
+<h2>Teorema de la función implícita</h2>
+<p>Consideremos un campo vectorial <span class="math inline">\(\mathbf{F}:\mathbb{R}^{n+m}\to\mathbb{R}^m\)</span> cuyas variables separaremos en dos grupos, <span class="math inline">\(\mathbf{x}=(x_1,\ldots,x_n)\)</span> e <span class="math inline">\(\mathbf{y}=(y_1,\ldots,y_m)\)</span>, y denotemos</p>
+<p><span class="math display">\[
+\frac{\partial\mathbf{F}}{\partial\mathbf{x}} =
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial x_1} &amp; \cdots &amp; \dfrac{\partial F_1}{\partial x_n} \\
+\vdots &amp; \ddots &amp; \vdots \\
+\dfrac{\partial F_m}{\partial x_1} &amp; \cdots &amp; \dfrac{\partial F_m}{\partial x_n}
+\end{pmatrix},
+\qquad
+\frac{\partial\mathbf{F}}{\partial\mathbf{y}} =
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial y_1} &amp; \cdots &amp; \dfrac{\partial F_1}{\partial y_m} \\
+\vdots &amp; \ddots &amp; \vdots \\
+\dfrac{\partial F_m}{\partial y_1} &amp; \cdots &amp; \dfrac{\partial F_m}{\partial y_m}
+\end{pmatrix}
+\]</span></p>
+<p>a las submatrices de la matriz jacobiana correspondientes a cada grupo de variables.</p>
+</section>
+
+<section>
+<section id="section-5" class="title-slide slide level2 center">
+<h2></h2>
+<div id="thm-funcion-implicita-campos-vectoriales" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 6 (Teorema de la función implícita)</strong></span> Sea <span class="math inline">\(\mathbf{F}:U\subseteq\mathbb{R}^{n+m}\to\mathbb{R}^m\)</span> un campo vectorial de clase <span class="math inline">\(C^1\)</span> en un abierto <span class="math inline">\(U\)</span> y <span class="math inline">\((\mathbf{a},\mathbf{b})\in U\)</span> tal que</p>
+<ol type="a">
+<li><span class="math inline">\(\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}\)</span>.</li>
+<li><span class="math inline">\(\det\left(\dfrac{\partial\mathbf{F}}{\partial\mathbf{y}}(\mathbf{a},\mathbf{b})\right)\neq 0\)</span>.</li>
+</ol>
+<p>Entonces existen un abierto <span class="math inline">\(V\subseteq\mathbb{R}^n\)</span> que contiene a <span class="math inline">\(\mathbf{a}\)</span> y una única función <span class="math inline">\(\mathbf{g}:V\to\mathbb{R}^m\)</span> de clase <span class="math inline">\(C^1\)</span> tal que <span class="math inline">\(\mathbf{g}(\mathbf{a})=\mathbf{b}\)</span> y <span class="math inline">\(\mathbf{F}(\mathbf{x},\mathbf{g}(\mathbf{x}))=\mathbf{0}\)</span> para todo <span class="math inline">\(\mathbf{x}\in V\)</span>. Además,</p>
+<p><span class="math display">\[
+J\mathbf{g}(\mathbf{x}) = -\left(\frac{\partial\mathbf{F}}{\partial\mathbf{y}}(\mathbf{x},\mathbf{g}(\mathbf{x}))\right)^{-1}\frac{\partial\mathbf{F}}{\partial\mathbf{x}}(\mathbf{x},\mathbf{g}(\mathbf{x})).
+\]</span></p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Para <span class="math inline">\(m=1\)</span> este teorema se reduce al teorema de la función implícita para funciones de varias variables.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-funcion-implicita-sistema" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 16</strong></span> La intersección de la esfera <span class="math inline">\(x^2+y^2+z^2=6\)</span> y el plano <span class="math inline">\(x+y+z=4\)</span> es una circunferencia que pasa por el punto <span class="math inline">\((1,1,2)\)</span>. Veamos si, cerca de este punto, podemos describir esta curva expresando <span class="math inline">\(y\)</span> y <span class="math inline">\(z\)</span> como funciones de <span class="math inline">\(x\)</span>. Para ello tomamos el campo</p>
+<p><span class="math display">\[
+\mathbf{F}(x,y,z) = (x^2+y^2+z^2-6, x+y+z-4),
+\]</span></p>
+<p>que se anula en <span class="math inline">\((1,1,2)\)</span>. Las submatrices de su matriz jacobiana son</p>
+<p><span class="math display">\[
+\frac{\partial\mathbf{F}}{\partial x} =
+\begin{pmatrix}
+2x \\ 1
+\end{pmatrix},
+\qquad
+\frac{\partial\mathbf{F}}{\partial(y,z)} =
+\begin{pmatrix}
+2y &amp; 2z \\
+1 &amp; 1
+\end{pmatrix},
+\]</span></p>
+<p>y en el punto <span class="math inline">\((1,1,2)\)</span>, <span class="math inline">\(\det\left(\frac{\partial\mathbf{F}}{\partial(y,z)}(1,1,2)\right) = \begin{vmatrix} 2 &amp; 4\\ 1 &amp; 1\end{vmatrix} = -2 \neq 0\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Por tanto, el sistema define implícitamente <span class="math inline">\(y=g_1(x)\)</span> y <span class="math inline">\(z=g_2(x)\)</span> en un entorno de <span class="math inline">\(x=1\)</span>, y sus derivadas en <span class="math inline">\(x=1\)</span> son</p>
+<p><span class="math display">\[
+\begin{pmatrix}
+g_1'(1) \\ g_2'(1)
+\end{pmatrix}
+= -
+\begin{pmatrix}
+2 &amp; 4 \\
+1 &amp; 1
+\end{pmatrix}^{-1}
+\begin{pmatrix}
+2 \\ 1
+\end{pmatrix}
+= -\frac{1}{-2}
+\begin{pmatrix}
+1 &amp; -4 \\
+-1 &amp; 2
+\end{pmatrix}
+\begin{pmatrix}
+2 \\ 1
+\end{pmatrix}
+=
+\begin{pmatrix}
+-1 \\ 0
+\end{pmatrix}.
+\]</span></p>
+<p>Así pues, el vector tangente a la circunferencia en el punto <span class="math inline">\((1,1,2)\)</span> es <span class="math inline">\((1, g_1'(1), g_2'(1)) = (1,-1,0)\)</span>.</p>
+<div class="callout callout-tip callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>En Economía, el teorema de la función implícita es la base de la <em>estática comparativa</em>: cuando el equilibrio de un modelo viene dado por un sistema de ecuaciones <span class="math inline">\(\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}\)</span>, donde <span class="math inline">\(\mathbf{y}\)</span> son las variables endógenas y <span class="math inline">\(\mathbf{x}\)</span> los parámetros exógenos, la fórmula de <span class="math inline">\(J\mathbf{g}\)</span> permite saber cómo cambia el equilibrio ante pequeñas variaciones de los parámetros, sin necesidad de resolver el sistema.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="divergencia" class="title-slide slide level2 center">
+<h2>Divergencia</h2>
+<p>Para definir la divergencia y el rotacional de un campo vectorial resulta cómodo utilizar el <em>operador nabla</em></p>
+<p><span class="math display">\[
+\nabla = \left(\frac{\partial}{\partial x_1}, \ldots, \frac{\partial}{\partial x_n}\right),
+\]</span></p>
+<p>que en <span class="math inline">\(\mathbb{R}^3\)</span> es <span class="math inline">\(\nabla = \frac{\partial}{\partial x}\mathbf{i} + \frac{\partial}{\partial y}\mathbf{j} + \frac{\partial}{\partial z}\mathbf{k}\)</span>.</p>
+<p>Con esta notación, el gradiente de un campo escalar <span class="math inline">\(f\)</span> es el “producto” de <span class="math inline">\(\nabla\)</span> por el escalar <span class="math inline">\(f\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<div id="def-divergencia" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 7 (Divergencia)</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}=(F_1,\ldots,F_n):\mathbb{R}^n\to\mathbb{R}^n\)</span> con derivadas parciales, se llama <em>divergencia</em> de <span class="math inline">\(\mathbf{F}\)</span> al campo escalar</p>
+<p><span class="math display">\[
+\operatorname{div}\mathbf{F} = \nabla\cdot\mathbf{F} = \frac{\partial F_1}{\partial x_1} + \cdots + \frac{\partial F_n}{\partial x_n}.
+\]</span></p>
+<p>En particular, para un campo <span class="math inline">\(\mathbf{F}=(P,Q,R)\)</span> en <span class="math inline">\(\mathbb{R}^3\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{div}\mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
+\]</span></p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>La divergencia es la traza de la matriz jacobiana.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Si <span class="math inline">\(\mathbf{F}\)</span> es el campo de velocidades de un fluido, la divergencia en un punto mide la tasa neta de fluido que sale por unidad de volumen de un pequeño entorno de ese punto. Así,</p>
+<ul>
+<li>si <span class="math inline">\(\operatorname{div}\mathbf{F}(\mathbf{a})&gt;0\)</span> sale más fluido del que entra y se dice que <span class="math inline">\(\mathbf{a}\)</span> es una <em>fuente</em>;</li>
+<li>si <span class="math inline">\(\operatorname{div}\mathbf{F}(\mathbf{a})&lt;0\)</span> entra más fluido del que sale y se dice que <span class="math inline">\(\mathbf{a}\)</span> es un <em>sumidero</em>;</li>
+<li>si <span class="math inline">\(\operatorname{div}\mathbf{F}=0\)</span> en todos los puntos, el fluido no se comprime ni se expande, y se dice que el campo es <em>incompresible</em> o <em>solenoidal</em>.</li>
+</ul>
+</section>
+<section class="slide level3">
+
+<div id="exm-divergencia" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 17</strong></span> Calculemos la divergencia de algunos campos.</p>
+<ul>
+<li><p>Para el campo radial <span class="math inline">\(\mathbf{F}(x,y,z)=(x,y,z)\)</span>, <span class="math inline">\(\operatorname{div}\mathbf{F} = 1+1+1 = 3 &gt; 0\)</span>, por lo que todos los puntos son fuentes.</p></li>
+<li><p>Para el campo de velocidades del fluido en rotación <span class="math inline">\(\mathbf{v}(x,y,z) = (-\omega y, \omega x, 0)\)</span>, <span class="math inline">\(\operatorname{div}\mathbf{v} = 0 + 0 + 0 = 0\)</span>, por lo que es incompresible: el fluido gira pero no se acumula en ningún punto.</p></li>
+<li><p>Para el campo <span class="math inline">\(\mathbf{F}(x,y,z) = (x^2y, xyz, -yz^2)\)</span>, <span class="math inline">\(\operatorname{div}\mathbf{F} = 2xy + xz - 2yz\)</span>.</p></li>
+</ul>
+</div>
+</section>
+<section class="slide level3">
+
+<ul>
+<li><p>Para el campo gravitatorio <span class="math inline">\(\mathbf{F}(x,y,z) = -k\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)</span> con <span class="math inline">\(k=GMm\)</span>, si llamamos <span class="math inline">\(\rho=\sqrt{x^2+y^2+z^2}\)</span>, se tiene</p>
+<p><span class="math display">\[
+\frac{\partial}{\partial x}\left(\frac{x}{\rho^3}\right) = \frac{1}{\rho^3} - \frac{3x^2}{\rho^5},
+\]</span></p>
+<p>y análogamente para <span class="math inline">\(y\)</span> y <span class="math inline">\(z\)</span>, de modo que</p>
+<p><span class="math display">\[
+\operatorname{div}\mathbf{F} = -k\left(\frac{3}{\rho^3} - \frac{3(x^2+y^2+z^2)}{\rho^5}\right) = -k\left(\frac{3}{\rho^3} - \frac{3}{\rho^3}\right) = 0
+\]</span></p>
+<p>en todos los puntos salvo el origen, donde el campo no está definido.</p></li>
+</ul>
+</section></section>
+<section>
+<section id="rotacional" class="title-slide slide level2 center">
+<h2>Rotacional</h2>
+<div id="def-rotacional" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 8 (Rotacional)</strong></span> Dado un campo vectorial <span class="math inline">\(\mathbf{F}=(P,Q,R):\mathbb{R}^3\to\mathbb{R}^3\)</span> con derivadas parciales, se llama <em>rotacional</em> de <span class="math inline">\(\mathbf{F}\)</span> al campo vectorial</p>
+<p><span class="math display">\[\begin{align*}
+\operatorname{rot}\mathbf{F} = \nabla\times\mathbf{F} &amp;=
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+\dfrac{\partial}{\partial x} &amp; \dfrac{\partial}{\partial y} &amp; \dfrac{\partial}{\partial z} \\
+P &amp; Q &amp; R
+\end{vmatrix} \\
+&amp;=
+\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}, \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}, \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right).
+\end{align*}\]</span></p>
+<p>Para un campo en el plano <span class="math inline">\(\mathbf{F}=(P,Q):\mathbb{R}^2\to\mathbb{R}^2\)</span>, se considera el campo en el espacio <span class="math inline">\((P,Q,0)\)</span> con <span class="math inline">\(P\)</span> y <span class="math inline">\(Q\)</span> independientes de <span class="math inline">\(z\)</span>, cuyo rotacional es <span class="math inline">\(\left(0,0,\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\)</span>, y al escalar <span class="math inline">\(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\)</span> se le llama <em>rotacional escalar</em> de <span class="math inline">\(\mathbf{F}\)</span>.</p>
+<p>Si <span class="math inline">\(\operatorname{rot}\mathbf{F}=\mathbf{0}\)</span> en todos los puntos, se dice que el campo es <em>irrotacional</em>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>El determinante de la definición anterior es solo una regla nemotécnica, análoga a la del producto vectorial, ya que la segunda fila no contiene números sino operadores de derivación.</p>
+</div>
+</div>
+</div>
+<p>Si <span class="math inline">\(\mathbf{F}\)</span> es el campo de velocidades de un fluido, el rotacional mide la tendencia del fluido a girar alrededor de cada punto. Si colocamos en el fluido una pequeña rueda de paletas, su eje tenderá a alinearse con la dirección de <span class="math inline">\(\operatorname{rot}\mathbf{F}\)</span>, la rueda girará en sentido antihorario visto desde la punta de ese vector, y su velocidad angular será proporcional a <span class="math inline">\(|\operatorname{rot}\mathbf{F}|\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-rotacional" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 18</strong></span> Calculemos el rotacional de algunos campos.</p>
+<ul>
+<li><p>Para el fluido que gira como un sólido rígido alrededor del eje <span class="math inline">\(Z\)</span>, <span class="math inline">\(\mathbf{v}(x,y,z) = (-\omega y, \omega x, 0)\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{rot}\mathbf{v} =
+\begin{vmatrix}
+\mathbf{i} &amp; \mathbf{j} &amp; \mathbf{k} \\
+\dfrac{\partial}{\partial x} &amp; \dfrac{\partial}{\partial y} &amp; \dfrac{\partial}{\partial z} \\
+-\omega y &amp; \omega x &amp; 0
+\end{vmatrix}
+= (0-0, 0-0, \omega-(-\omega)) = (0,0,2\omega).
+\]</span></p>
+<p>El rotacional apunta en la dirección del eje de giro y su módulo es el doble de la velocidad angular.</p></li>
+<li><p>Para el campo radial <span class="math inline">\(\mathbf{F}(x,y,z) = (x,y,z)\)</span>, <span class="math inline">\(\operatorname{rot}\mathbf{F} = (0-0,0-0,0-0)=(0,0,0)\)</span>, de modo que es irrotacional.</p></li>
+</ul>
+</div>
+</section>
+<section class="slide level3">
+
+<ul>
+<li><p>Para el campo <span class="math inline">\(\mathbf{F}(x,y,z) = (xy, yz, xz)\)</span>,</p>
+<p><span class="math display">\[
+\operatorname{rot}\mathbf{F} = \left(\frac{\partial (xz)}{\partial y} - \frac{\partial (yz)}{\partial z}, \frac{\partial (xy)}{\partial z} - \frac{\partial (xz)}{\partial x}, \frac{\partial (yz)}{\partial x} - \frac{\partial (xy)}{\partial y}\right) = (-y, -z, -x).
+\]</span></p></li>
+<li><p>Para el campo de un fluido que se desplaza en capas paralelas a distinta velocidad <span class="math inline">\(\mathbf{F}(x,y,z) = (y,0,0)\)</span>, se tiene <span class="math inline">\(\operatorname{rot}\mathbf{F} = (0,0,-1)\)</span>. Aunque las líneas de flujo son rectas, el campo no es irrotacional, ya que una rueda de paletas colocada en el fluido giraría en sentido horario, al ser empujada con más fuerza por la parte superior que por la inferior.</p></li>
+</ul>
+</section></section>
+<section>
+<section id="laplaciano" class="title-slide slide level2 center">
+<h2>Laplaciano</h2>
+<div id="def-laplaciano" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 9 (Laplaciano)</strong></span> Dado un campo escalar <span class="math inline">\(f:\mathbb{R}^n\to\mathbb{R}\)</span> con derivadas parciales de segundo orden, se llama <em>laplaciano</em> de <span class="math inline">\(f\)</span> al campo escalar</p>
+<p><span class="math display">\[
+\Delta f = \nabla^2 f = \operatorname{div}(\nabla f) = \frac{\partial^2 f}{\partial x_1^2} + \cdots + \frac{\partial^2 f}{\partial x_n^2}.
+\]</span></p>
+<p>Las funciones que cumplen <span class="math inline">\(\Delta f=0\)</span> se llaman <em>funciones armónicas</em>.</p>
+</div>
+<p>El laplaciano aparece en las ecuaciones fundamentales de la Física Matemática, como la <a href="https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_del_calor">ecuación del calor</a> <span class="math inline">\(\frac{\partial u}{\partial t} = k\Delta u\)</span>, la <a href="https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_de_onda">ecuación de ondas</a> <span class="math inline">\(\frac{\partial^2 u}{\partial t^2} = c^2\Delta u\)</span> o la <a href="https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_de_Laplace">ecuación de Laplace</a> <span class="math inline">\(\Delta u = 0\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-laplaciano" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 19</strong></span> La función <span class="math inline">\(f(x,y)=x^2-y^2\)</span> es armónica, ya que <span class="math inline">\(\Delta f = 2 - 2 = 0\)</span>.</p>
+<p>La función <span class="math inline">\(f(x,y,z)=\frac{1}{\sqrt{x^2+y^2+z^2}}\)</span> también es armónica en <span class="math inline">\(\mathbb{R}^3\setminus\{(0,0,0)\}\)</span>, ya que su gradiente es <span class="math inline">\(\nabla f = -\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}\)</span>, cuya divergencia es nula como vimos en el <a href="#/exm-divergencia" class="quarto-xref">Ejemplo&nbsp;17</a>.</p>
+</div>
+</section>
+<section id="identidades-del-cálculo-vectorial" class="slide level3">
+<h3>Identidades del cálculo vectorial</h3>
+<div id="thm-identidades-calculo-vectorial" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 7</strong></span> Si <span class="math inline">\(f:\mathbb{R}^3\to\mathbb{R}\)</span> es un campo escalar y <span class="math inline">\(\mathbf{F}:\mathbb{R}^3\to\mathbb{R}^3\)</span> un campo vectorial, ambos de clase <span class="math inline">\(C^2\)</span>, se cumple</p>
+<ol type="a">
+<li><span class="math inline">\(\operatorname{rot}(\nabla f) = \mathbf{0}\)</span>, es decir, los campos gradiente son irrotacionales.</li>
+<li><span class="math inline">\(\operatorname{div}(\operatorname{rot}\mathbf{F}) = 0\)</span>, es decir, los campos rotacionales son incompresibles.</li>
+</ol>
+</div>
+</section></section>
+<section>
+<section id="campos-conservativos" class="title-slide slide level2 center">
+<h2>Campos conservativos</h2>
+<div id="def-campo-conservativo" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 10 (Campo conservativo y función potencial)</strong></span> Se dice que un campo vectorial <span class="math inline">\(\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^n\)</span>, definido en un abierto <span class="math inline">\(D\)</span>, es <em>conservativo</em> si existe un campo escalar diferenciable <span class="math inline">\(f:D\to\mathbb{R}\)</span> tal que</p>
+<p><span class="math display">\[
+\mathbf{F} = \nabla f
+\]</span></p>
+<p>en todo <span class="math inline">\(D\)</span>. En tal caso, se dice que <span class="math inline">\(f\)</span> es una <em>función potencial</em> de <span class="math inline">\(\mathbf{F}\)</span>.</p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Si <span class="math inline">\(f\)</span> es una función potencial de <span class="math inline">\(\mathbf{F}\)</span>, también lo es <span class="math inline">\(f+C\)</span> para cualquier constante <span class="math inline">\(C\)</span>, y si <span class="math inline">\(D\)</span> es conexo, todas las funciones potenciales de <span class="math inline">\(\mathbf{F}\)</span> son de esta forma. En Física se suele trabajar con la <em>energía potencial</em> <span class="math inline">\(U=-f\)</span>, de manera que <span class="math inline">\(\mathbf{F}=-\nabla U\)</span> y la fuerza apunta en la dirección en la que la energía potencial decrece más rápidamente.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-campo-gravitatorio-conservativo" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 20</strong></span> El campo gravitatorio <span class="math inline">\(\mathbf{F}(x,y,z) = -\frac{GMm}{(x^2+y^2+z^2)^{3/2}}(x,y,z)\)</span> es conservativo en <span class="math inline">\(\mathbb{R}^3\setminus\{(0,0,0)\}\)</span>, ya que la función <span class="math inline">\(f(x,y,z) = \frac{GMm}{\sqrt{x^2+y^2+z^2}}\)</span> cumple</p>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x} = GMm\left(-\frac{1}{2}\right)(x^2+y^2+z^2)^{-3/2}2x = -\frac{GMmx}{(x^2+y^2+z^2)^{3/2}},
+\]</span></p>
+<p>y análogamente para <span class="math inline">\(y\)</span> y <span class="math inline">\(z\)</span>, de modo que <span class="math inline">\(\nabla f = \mathbf{F}\)</span>. La energía potencial gravitatoria es <span class="math inline">\(U = -f = -\frac{GMm}{|\mathbf{r}|}\)</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="section-6" class="title-slide slide level2 center">
+<h2></h2>
+<p>Como el gradiente de un campo escalar de clase <span class="math inline">\(C^2\)</span> es irrotacional (<a href="#/thm-identidades-calculo-vectorial" class="quarto-xref">Teorema&nbsp;7</a>), se tiene la siguiente condición necesaria para que un campo sea conservativo.</p>
+<div id="thm-condicion-necesaria-campo-conservativo" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 8 (Condición necesaria de campo conservativo)</strong></span> Si <span class="math inline">\(\mathbf{F}\)</span> es un campo vectorial de clase <span class="math inline">\(C^1\)</span> y conservativo en un abierto <span class="math inline">\(D\)</span>, entonces es irrotacional en <span class="math inline">\(D\)</span>, es decir,</p>
+<ul>
+<li><p>en el plano, si <span class="math inline">\(\mathbf{F}=(P,Q)\)</span>, entonces <span class="math inline">\(\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}\)</span>;</p></li>
+<li><p>en el espacio, si <span class="math inline">\(\mathbf{F}=(P,Q,R)\)</span>, entonces <span class="math inline">\(\operatorname{rot}\mathbf{F}=\mathbf{0}\)</span>, es decir,</p>
+<p><span class="math display">\[
+\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x},\quad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x},\quad \frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y}.
+\]</span></p></li>
+</ul>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Esta condición permite descartar rápidamente que un campo sea conservativo. Por ejemplo, el campo <span class="math inline">\(\mathbf{F}(x,y)=(y, x^2)\)</span> no es conservativo en ningún abierto del plano, ya que <span class="math inline">\(\frac{\partial P}{\partial y}=1\)</span> y <span class="math inline">\(\frac{\partial Q}{\partial x}=2x\)</span> solo coinciden en la recta <span class="math inline">\(x=1/2\)</span>, que no contiene ningún abierto.</p>
+<div class="callout callout-warning callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>La condición no es suficiente en general: depende de la forma del dominio. El recíproco es cierto cuando el dominio no tiene “agujeros”.</p>
+</div>
+</div>
+</div>
+</section></section>
+<section>
+<section id="section-7" class="title-slide slide level2 center">
+<h2></h2>
+<div id="def-conjunto-estrellado" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 11 (Conjunto estrellado)</strong></span> Se dice que un conjunto <span class="math inline">\(D\subseteq\mathbb{R}^n\)</span> es <em>estrellado</em> si existe un punto <span class="math inline">\(\mathbf{p}\in D\)</span> tal que para cualquier otro punto <span class="math inline">\(\mathbf{x}\in D\)</span> el segmento que une <span class="math inline">\(\mathbf{p}\)</span> y <span class="math inline">\(\mathbf{x}\)</span> está contenido en <span class="math inline">\(D\)</span>.</p>
+</div>
+<p>Todo conjunto convexo, como <span class="math inline">\(\mathbb{R}^n\)</span>, un disco, una bola o un rectángulo, es estrellado. Sin embargo, el plano sin el origen <span class="math inline">\(\mathbb{R}^2\setminus\{(0,0)\}\)</span> no lo es.</p>
+<div id="thm-condicion-suficiente-campo-conservativo" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 9 (Condición suficiente de campo conservativo)</strong></span> Si <span class="math inline">\(\mathbf{F}\)</span> es un campo vectorial de clase <span class="math inline">\(C^1\)</span> e irrotacional en un abierto estrellado <span class="math inline">\(D\)</span> de <span class="math inline">\(\mathbb{R}^2\)</span> o <span class="math inline">\(\mathbb{R}^3\)</span>, entonces <span class="math inline">\(\mathbf{F}\)</span> es conservativo en <span class="math inline">\(D\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-campo-irrotacional-no-conservativo" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 21</strong></span> El campo</p>
+<p><span class="math display">\[
+\mathbf{F}(x,y) = \left(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\right)
+\]</span></p>
+<p>está definido en <span class="math inline">\(\mathbb{R}^2\setminus\{(0,0)\}\)</span> y es irrotacional, ya que</p>
+<p><span class="math display">\[
+\frac{\partial P}{\partial y} = \frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2},
+\qquad
+\frac{\partial Q}{\partial x} = \frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}.
+\]</span></p>
+<p>Sin embargo, como veremos en el <a href="#/exm-integral-linea-campo-irrotacional" class="quarto-xref">Ejemplo&nbsp;25</a>, no es conservativo en <span class="math inline">\(\mathbb{R}^2\setminus\{(0,0)\}\)</span>, ya que este dominio tiene un agujero en el origen. Sí es conservativo, por ejemplo, en el semiplano <span class="math inline">\(x&gt;0\)</span>, que es convexo, donde una función potencial es <span class="math inline">\(f(x,y)=\operatorname{arctg}\left(\frac{y}{x}\right)\)</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="cálculo-de-funciones-potenciales" class="title-slide slide level2 center">
+<h2>Cálculo de funciones potenciales</h2>
+<p>Para calcular una función potencial de un campo conservativo <span class="math inline">\(\mathbf{F}\)</span> se integran sucesivamente sus componentes.</p>
+<div id="exm-calculo-funcion-potencial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 22</strong></span> Consideremos el campo <span class="math inline">\(\mathbf{F}(x,y)=(2xy+3, x^2+2y)\)</span>. Como <span class="math inline">\(\frac{\partial P}{\partial y} = 2x = \frac{\partial Q}{\partial x}\)</span> y <span class="math inline">\(\mathbb{R}^2\)</span> es estrellado, el campo es conservativo. Buscamos una función <span class="math inline">\(f\)</span> tal que</p>
+<p><span class="math display">\[
+\frac{\partial f}{\partial x} = 2xy+3, \qquad \frac{\partial f}{\partial y} = x^2+2y.
+\]</span></p>
+<p>Integrando la primera ecuación respecto de <span class="math inline">\(x\)</span> se tiene <span class="math inline">\(f(x,y) = x^2y+3x+g(y)\)</span>, donde la “constante” de integración <span class="math inline">\(g(y)\)</span> puede depender de <span class="math inline">\(y\)</span>. Derivando esta expresión respecto de <span class="math inline">\(y\)</span> e igualando con la segunda ecuación se tiene</p>
+<p><span class="math display">\[
+x^2+g'(y) = x^2+2y \Rightarrow g'(y) = 2y \Rightarrow g(y) = y^2+C.
+\]</span></p>
+<p>Por tanto, las funciones potenciales de <span class="math inline">\(\mathbf{F}\)</span> son <span class="math inline">\(f(x,y) = x^2y+3x+y^2+C\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>En el espacio se procede de manera análoga. Por ejemplo, el campo <span class="math inline">\(\mathbf{F}(x,y,z) = (yz, xz+2y, xy+3z^2)\)</span> es irrotacional en <span class="math inline">\(\mathbb{R}^3\)</span>, ya que</p>
+<p><span class="math display">\[
+\operatorname{rot}\mathbf{F} = (x-x, y-y, z-z) = (0,0,0).
+\]</span></p>
+<p>Integrando la primera componente respecto de <span class="math inline">\(x\)</span> se tiene <span class="math inline">\(f(x,y,z)=xyz+g(y,z)\)</span>.</p>
+<p>Derivando respecto de <span class="math inline">\(y\)</span> e igualando con la segunda componente, <span class="math inline">\(xz+\frac{\partial g}{\partial y} = xz+2y\)</span>, de donde <span class="math inline">\(g(y,z) = y^2+h(z)\)</span>.</p>
+<p>Finalmente, derivando <span class="math inline">\(f(x,y,z)=xyz+y^2+h(z)\)</span> respecto de <span class="math inline">\(z\)</span> e igualando con la tercera componente, <span class="math inline">\(xy+h'(z) = xy+3z^2\)</span>, de donde <span class="math inline">\(h(z)=z^3+C\)</span>.</p>
+<p>Por tanto, <span class="math inline">\(f(x,y,z) = xyz+y^2+z^3+C\)</span>.</p>
+</section></section>
+<section id="integrales-de-línea-de-campos-vectoriales" class="title-slide slide level2 center">
+<h2>Integrales de línea de campos vectoriales</h2>
+<p>Si una fuerza constante <span class="math inline">\(\mathbf{F}\)</span> desplaza un objeto a lo largo de un segmento dado por el vector <span class="math inline">\(\mathbf{d}\)</span>, el trabajo realizado es <span class="math inline">\(W=\mathbf{F}\cdot\mathbf{d}\)</span>.</p>
+<p>Si la fuerza varía de un punto a otro y la trayectoria es una curva <span class="math inline">\(C\)</span> dada por una función vectorial suave <span class="math inline">\(\mathbf{r}(t)\)</span>, <span class="math inline">\(t\in[a,b]\)</span>, podemos tomar una partición <span class="math inline">\(\{t_0=a, t_1, \ldots, t_n=b\}\)</span> y aproximar el trabajo sobre cada tramo por <span class="math inline">\(\mathbf{F}(\mathbf{r}(t_i))\cdot\Delta\mathbf{r}_i\)</span>, con <span class="math inline">\(\Delta\mathbf{r}_i = \mathbf{r}(t_i)-\mathbf{r}(t_{i-1}) \approx \mathbf{r}'(t_i)\Delta t_i\)</span>.</p>
+<p>Sumando estas aproximaciones y tomando el límite cuando la partición se hace cada vez más fina, se llega a la siguiente definición.</p>
+</section>
+
+<section>
+<section id="section-8" class="title-slide slide level2 center">
+<h2></h2>
+<div id="def-integral-linea-campo-vectorial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 12 (Integral de línea de un campo vectorial)</strong></span> Dado un campo vectorial continuo <span class="math inline">\(\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^n\)</span> y una curva suave <span class="math inline">\(C\)</span> contenida en <span class="math inline">\(D\)</span> y parametrizada por una función vectorial <span class="math inline">\(\mathbf{r}(t)\)</span>, <span class="math inline">\(t\in[a,b]\)</span>, la <em>integral de línea</em> de <span class="math inline">\(\mathbf{F}\)</span> a lo largo de <span class="math inline">\(C\)</span> es</p>
+<p><span class="math display">\[
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt.
+\]</span></p>
+<p>Si la curva <span class="math inline">\(C\)</span> es cerrada, es decir, <span class="math inline">\(\mathbf{r}(a)=\mathbf{r}(b)\)</span>, la integral de línea se suele denotar <span class="math inline">\(\oint_C \mathbf{F}\cdot d\mathbf{r}\)</span> y se llama <em>circulación</em> de <span class="math inline">\(\mathbf{F}\)</span> a lo largo de <span class="math inline">\(C\)</span>.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Si <span class="math inline">\(\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}\)</span> es el vector tangente unitario y recordamos que <span class="math inline">\(ds=|\mathbf{r}'(t)|\,dt\)</span>, se tiene</p>
+<p><span class="math display">\[
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}|\mathbf{r}'(t)|\,dt = \int_C \mathbf{F}\cdot\mathbf{T}\,ds,
+\]</span></p>
+<p>es decir, la integral de línea de un campo vectorial es la integral de curva del campo escalar <span class="math inline">\(\mathbf{F}\cdot\mathbf{T}\)</span>, que es la componente tangencial de <span class="math inline">\(\mathbf{F}\)</span> a lo largo de la curva.</p>
+<p>Cuando <span class="math inline">\(\mathbf{F}=(P,Q,R)\)</span> y <span class="math inline">\(\mathbf{r}(t) = (x(t),y(t),z(t))\)</span>, como <span class="math inline">\(d\mathbf{r} = (dx, dy, dz) = (x'(t), y'(t), z'(t))\,dt\)</span>, también se usa la notación</p>
+<p><span class="math display">\[
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\,dx + Q\,dy + R\,dz = \int_a^b \left(P(\mathbf{r}(t))x'(t) + Q(\mathbf{r}(t))y'(t) + R(\mathbf{r}(t))z'(t)\right)\,dt.
+\]</span></p>
+</section>
+<section class="slide level3">
+
+<p>La integral de línea no depende de la parametrización de la curva siempre que se recorra en el mismo sentido. Sin embargo, si se recorre la curva en sentido contrario, la integral cambia de signo. Si denotamos por <span class="math inline">\(-C\)</span> la curva <span class="math inline">\(C\)</span> recorrida en sentido contrario, se tiene</p>
+<p><span class="math display">\[
+\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}.
+\]</span></p>
+<p>Además, si la curva <span class="math inline">\(C\)</span> es <em>suave a trozos</em>, es decir, es la unión de curvas suaves <span class="math inline">\(C_1,\ldots,C_k\)</span> donde el punto final de cada una coincide con el inicial de la siguiente, entonces la integral de línea a lo largo de <span class="math inline">\(C\)</span> es la suma de las integrales de línea a lo largo de <span class="math inline">\(C_1,\ldots,C_k\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-integral-linea-campo-vectorial" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 23</strong></span> Calculemos el trabajo realizado por el campo de fuerzas <span class="math inline">\(\mathbf{F}(x,y)=(y, x^2)\)</span> sobre una partícula que se desplaza desde el punto <span class="math inline">\(A=(0,0)\)</span> hasta el punto <span class="math inline">\(B=(1,1)\)</span> por dos caminos distintos.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure>
+<p><img data-src="img/campos-vectoriales/caminos-integral-linea.svg" width="350"></p>
+<figcaption>Dos caminos entre <span class="math inline">\(A\)</span> y <span class="math inline">\(B\)</span> en el campo <span class="math inline">\(\mathbf{F}(x,y)=(y,x^2)\)</span>.</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<ul>
+<li><p>A lo largo de la parábola <span class="math inline">\(C_1\)</span> dada por <span class="math inline">\(\mathbf{r}(t)=(t,t^2)\)</span>, <span class="math inline">\(t\in[0,1]\)</span>, se tiene <span class="math inline">\(\mathbf{r}'(t) = (1,2t)\)</span> y <span class="math inline">\(\mathbf{F}(\mathbf{r}(t)) = (t^2, t^2)\)</span>, de modo que</p>
+<p><span class="math display">\[
+\int_{C_1}\mathbf{F}\cdot d\mathbf{r} = \int_0^1 (t^2,t^2)\cdot(1,2t)\,dt = \int_0^1 (t^2+2t^3)\,dt = \left[\frac{t^3}{3}+\frac{t^4}{2}\right]_0^1 = \frac{5}{6}.
+\]</span></p></li>
+<li><p>A lo largo de la poligonal <span class="math inline">\(C_2\)</span> que va de <span class="math inline">\((0,0)\)</span> a <span class="math inline">\((1,0)\)</span> y de <span class="math inline">\((1,0)\)</span> a <span class="math inline">\((1,1)\)</span>, podemos parametrizar el primer tramo mediante <span class="math inline">\(\mathbf{r}_1(t)=(t,0)\)</span>, <span class="math inline">\(t\in[0,1]\)</span>, y el segundo mediante <span class="math inline">\(\mathbf{r}_2(t)=(1,t)\)</span>, <span class="math inline">\(t\in[0,1]\)</span>, de modo que</p>
+<p><span class="math display">\[
+\int_{C_2}\mathbf{F}\cdot d\mathbf{r} = \int_0^1 (0,t^2)\cdot(1,0)\,dt + \int_0^1 (t,1)\cdot(0,1)\,dt = \int_0^1 0\,dt + \int_0^1 1\,dt = 1.
+\]</span></p></li>
+</ul>
+<p>Así pues, el trabajo realizado depende del camino seguido para ir de <span class="math inline">\(A\)</span> a <span class="math inline">\(B\)</span>.</p>
+</section></section>
+<section>
+<section id="teorema-fundamental-de-las-integrales-de-línea" class="title-slide slide level2 center">
+<h2>Teorema fundamental de las integrales de línea</h2>
+<div id="thm-fundamental-integrales-linea" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 10 (Teorema fundamental de las integrales de línea)</strong></span> Sea <span class="math inline">\(C\)</span> una curva suave a trozos parametrizada por <span class="math inline">\(\mathbf{r}(t)\)</span>, <span class="math inline">\(t\in[a,b]\)</span>, y <span class="math inline">\(f\)</span> un campo escalar diferenciable cuyo gradiente <span class="math inline">\(\nabla f\)</span> es continuo sobre <span class="math inline">\(C\)</span>. Entonces</p>
+<p><span class="math display">\[
+\int_C \nabla f\cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a)).
+\]</span></p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Este teorema generaliza el teorema fundamental del cálculo y muestra que para los campos conservativos la integral de línea solo depende de los extremos de la curva.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-teorema-fundamental-integrales-linea" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 24</strong></span> Para calcular la integral de línea del campo <span class="math inline">\(\mathbf{F}(x,y)=(2xy+3, x^2+2y)\)</span> a lo largo de cualquier curva que una los puntos <span class="math inline">\((0,0)\)</span> y <span class="math inline">\((1,2)\)</span>, como vimos en el <a href="#/exm-calculo-funcion-potencial" class="quarto-xref">Ejemplo&nbsp;22</a>, <span class="math inline">\(\mathbf{F}=\nabla f\)</span> con <span class="math inline">\(f(x,y)=x^2y+3x+y^2\)</span>, de modo que</p>
+<p><span class="math display">\[
+\int_C\mathbf{F}\cdot d\mathbf{r} = f(1,2) - f(0,0) = (2+3+4) - 0 = 9.
+\]</span></p>
+<p>Podemos comprobarlo, por ejemplo, a lo largo del segmento <span class="math inline">\(\mathbf{r}(t)=(t,2t)\)</span>, <span class="math inline">\(t\in[0,1]\)</span>:</p>
+<p><span class="math display">\[\begin{align*}
+\int_C\mathbf{F}\cdot d\mathbf{r}
+&amp;= \int_0^1 (4t^2+3, t^2+4t)\cdot(1,2)\,dt\\
+&amp;= \int_0^1 (6t^2+8t+3)\,dt = 2+4+3 = 9.
+\end{align*}\]</span></p>
+</div>
+</section></section>
+<section>
+<section id="section-9" class="title-slide slide level2 center">
+<h2></h2>
+<div id="thm-caracterizacion-campos-conservativos" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 11 (Caracterización de los campos conservativos)</strong></span> Si <span class="math inline">\(\mathbf{F}\)</span> es un campo vectorial continuo en un abierto conexo <span class="math inline">\(D\)</span>, las siguientes afirmaciones son equivalentes:</p>
+<ol type="a">
+<li><span class="math inline">\(\mathbf{F}\)</span> es conservativo en <span class="math inline">\(D\)</span>.</li>
+<li>La integral de línea de <span class="math inline">\(\mathbf{F}\)</span> es <em>independiente del camino</em> en <span class="math inline">\(D\)</span>, es decir, <span class="math inline">\(\int_{C_1}\mathbf{F}\cdot d\mathbf{r} = \int_{C_2}\mathbf{F}\cdot d\mathbf{r}\)</span> para cualquier par de curvas suaves a trozos <span class="math inline">\(C_1\)</span> y <span class="math inline">\(C_2\)</span> contenidas en <span class="math inline">\(D\)</span> con los mismos puntos inicial y final.</li>
+<li><span class="math inline">\(\oint_C\mathbf{F}\cdot d\mathbf{r} = 0\)</span> para cualquier curva cerrada suave a trozos <span class="math inline">\(C\)</span> contenida en <span class="math inline">\(D\)</span>.</li>
+</ol>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-integral-linea-campo-irrotacional" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 25</strong></span> Volviendo al campo irrotacional del <a href="#/exm-campo-irrotacional-no-conservativo" class="quarto-xref">Ejemplo&nbsp;21</a>, <span class="math inline">\(\mathbf{F}(x,y) = \left(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\right)\)</span>, su circulación a lo largo de la circunferencia unidad <span class="math inline">\(\mathbf{r}(t)=(\cos(t),\operatorname{sen}(t))\)</span>, <span class="math inline">\(t\in[0,2\pi]\)</span>, es</p>
+<p><span class="math display">\[\begin{align*}
+\oint_C\mathbf{F}\cdot d\mathbf{r}
+&amp;= \int_0^{2\pi} (-\operatorname{sen}(t), \cos(t))\cdot(-\operatorname{sen}(t), \cos(t))\,dt \\
+&amp;= \int_0^{2\pi} 1\,dt = 2\pi \neq 0,
+\end{align*}\]</span></p>
+<p>por lo que, según el teorema anterior, <span class="math inline">\(\mathbf{F}\)</span> no es conservativo en <span class="math inline">\(\mathbb{R}^2\setminus\{(0,0)\}\)</span>.</p>
+</div>
+</section>
+<section id="conservación-de-la-energía" class="slide level3">
+<h3>Conservación de la energía</h3>
+<p>Supongamos que una partícula de masa <span class="math inline">\(m\)</span> se mueve a lo largo de una curva <span class="math inline">\(C\)</span> dada por <span class="math inline">\(\mathbf{r}(t)\)</span>, <span class="math inline">\(t\in[a,b]\)</span>, bajo la acción de un campo de fuerzas <span class="math inline">\(\mathbf{F}\)</span>. Por la segunda ley de Newton, <span class="math inline">\(\mathbf{F}(\mathbf{r}(t)) = m\mathbf{r}''(t)\)</span>, de modo que el trabajo realizado por el campo es</p>
+<p><span class="math display">\[\begin{align*}
+W
+&amp;= \int_a^b m\mathbf{r}''(t)\cdot\mathbf{r}'(t)\,dt
+= \int_a^b \frac{d}{dt}\left(\frac{1}{2}m|\mathbf{r}'(t)|^2\right)\,dt \\
+&amp;= \frac{1}{2}m|\mathbf{v}(b)|^2 - \frac{1}{2}m|\mathbf{v}(a)|^2,
+\end{align*}\]</span></p>
+<p>es decir, el trabajo es igual a la variación de la energía cinética <span class="math inline">\(K=\frac{1}{2}m|\mathbf{v}|^2\)</span>.</p>
+</section>
+<section class="slide level3">
+
+<p>Si además el campo es conservativo, <span class="math inline">\(\mathbf{F}=-\nabla U\)</span>, por el <a href="#/thm-fundamental-integrales-linea" class="quarto-xref">Teorema&nbsp;10</a> el trabajo es también <span class="math inline">\(W = U(\mathbf{r}(a)) - U(\mathbf{r}(b))\)</span>. Igualando ambas expresiones se tiene</p>
+<p><span class="math display">\[
+K(b) + U(\mathbf{r}(b)) = K(a) + U(\mathbf{r}(a)),
+\]</span></p>
+<p>es decir, la suma de la energía cinética y la energía potencial se mantiene constante a lo largo del movimiento. Este es el <a href="https://es.wikipedia.org/wiki/Conservaci%C3%B3n_de_la_energ%C3%ADa">principio de conservación de la energía mecánica</a>.</p>
+</section>
+<section class="slide level3">
+
+<div id="exm-velocidad-escape" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 26</strong></span> Calculemos la velocidad mínima con la que hay que lanzar un objeto desde la superficie de la Tierra para que escape de su atracción gravitatoria, conocida como <em>velocidad de escape</em>.</p>
+<p>Si <span class="math inline">\(M\)</span> y <span class="math inline">\(R\)</span> son la masa y el radio de la Tierra, la energía potencial del objeto a distancia <span class="math inline">\(\rho\)</span> del centro de la Tierra es <span class="math inline">\(U(\rho)=-\frac{GMm}{\rho}\)</span> (<a href="#/exm-campo-gravitatorio-conservativo" class="quarto-xref">Ejemplo&nbsp;20</a>), que tiende a <span class="math inline">\(0\)</span> cuando <span class="math inline">\(\rho\to\infty\)</span>. Para que el objeto llegue infinitamente lejos con velocidad nula o positiva, su energía total debe ser no negativa, es decir,</p>
+<p><span class="math display">\[
+\frac{1}{2}mv^2 - \frac{GMm}{R} \geq 0 \Leftrightarrow v\geq \sqrt{\frac{2GM}{R}}.
+\]</span></p>
+<p>Con <span class="math inline">\(G=6.674\cdot 10^{-11}\)</span> N m²/kg², <span class="math inline">\(M=5.972\cdot 10^{24}\)</span> kg y <span class="math inline">\(R=6.371\cdot 10^6\)</span> m, se obtiene una velocidad de escape de aproximadamente <span class="math inline">\(11.2\)</span> km/s. Obsérvese que el resultado no depende de la masa del objeto ni de la dirección en la que se lance.</p>
+</div>
+</section></section>
+<section>
+<section id="teorema-de-green" class="title-slide slide level2 center">
+<h2>Teorema de Green</h2>
+<p>Una curva cerrada se dice que es <em>simple</em> si no se corta a sí misma, salvo en los puntos inicial y final.</p>
+<p>Si <span class="math inline">\(C\)</span> es una curva cerrada simple que encierra una región <span class="math inline">\(R\)</span> del plano, se dice que <span class="math inline">\(C\)</span> está <em>orientada positivamente</em> si se recorre en sentido antihorario, es decir, de manera que la región <span class="math inline">\(R\)</span> queda siempre a la izquierda.</p>
+<div id="thm-green" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 12 (Teorema de Green)</strong></span> Sea <span class="math inline">\(C\)</span> una curva cerrada simple, suave a trozos y orientada positivamente en el plano, y sea <span class="math inline">\(R\)</span> la región encerrada por <span class="math inline">\(C\)</span>. Si <span class="math inline">\(P\)</span> y <span class="math inline">\(Q\)</span> son funciones de clase <span class="math inline">\(C^1\)</span> en un abierto que contiene a <span class="math inline">\(R\)</span> y a <span class="math inline">\(C\)</span>, entonces</p>
+<p><span class="math display">\[
+\oint_C P\,dx + Q\,dy = \int_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA.
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-teorema-green" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 27</strong></span> Calculemos la circulación del campo <span class="math inline">\(\mathbf{F}(x,y) = (-y^2, xy)\)</span> a lo largo de la frontera del cuadrado <span class="math inline">\([0,1]\times[0,1]\)</span> recorrida en sentido antihorario. Como <span class="math inline">\(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = y - (-2y) = 3y\)</span>, aplicando el teorema de Green se tiene</p>
+<p><span class="math display">\[
+\oint_C -y^2\,dx + xy\,dy = \int_0^1\int_0^1 3y\,dy\,dx = \int_0^1 \frac{3}{2}\,dx = \frac{3}{2}.
+\]</span></p>
+<p>Si calculásemos la integral de línea directamente, tendríamos que parametrizar los cuatro lados del cuadrado y sumar cuatro integrales: el lado inferior aporta <span class="math inline">\(0\)</span>, el lado derecho <span class="math inline">\(\int_0^1 t\,dt=\frac{1}{2}\)</span>, el lado superior <span class="math inline">\(\int_0^1 1\,dt = 1\)</span> y el lado izquierdo <span class="math inline">\(0\)</span>, lo que da el mismo resultado.</p>
+</div>
+</section></section>
+<section>
+<section id="section-10" class="title-slide slide level2 center">
+<h2></h2>
+<p>Si tomamos un campo cuyo rotacional escalar sea <span class="math inline">\(1\)</span>, el teorema de Green nos permite calcular áreas mediante integrales de línea.</p>
+<div id="cor-area-green" class="theorem corollary">
+<p><span class="theorem-title"><strong>Corolario 3</strong></span> Si <span class="math inline">\(R\)</span> es una región del plano encerrada por una curva <span class="math inline">\(C\)</span> en las condiciones del teorema de Green, entonces su área es</p>
+<p><span class="math display">\[
+A(R) = \oint_C x\,dy = -\oint_C y\,dx = \frac{1}{2}\oint_C x\,dy - y\,dx.
+\]</span></p>
+</div>
+<div id="exm-area-elipse" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 28</strong></span> La elipse de semiejes <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span> puede parametrizarse mediante <span class="math inline">\(\mathbf{r}(t) = (a\cos(t), b\operatorname{sen}(t))\)</span>, <span class="math inline">\(t\in[0,2\pi]\)</span>, de manera que su área es</p>
+<p><span class="math display">\[\begin{align*}
+A
+&amp;= \frac{1}{2}\int_0^{2\pi} \left(a\cos(t)b\cos(t) - b\operatorname{sen}(t)(-a\operatorname{sen}(t))\right)\,dt \\ &amp;
+= \frac{1}{2}\int_0^{2\pi} ab\,dt = \pi ab.
+\end{align*}\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Este principio es el que utilizan los <a href="https://es.wikipedia.org/wiki/Plan%C3%ADmetro">planímetros</a>, instrumentos mecánicos que permiten medir el área de una figura plana, por ejemplo en un mapa, recorriendo únicamente su contorno.</p>
+</div>
+</div>
+</div>
+<p>El teorema de Green dice que la circulación de un campo a lo largo de la frontera de una región es igual a la integral del rotacional escalar sobre la región.</p>
+<p>En particular, si <span class="math inline">\(\mathbf{F}\)</span> es irrotacional en una región sin agujeros, la circulación a lo largo de cualquier curva cerrada en ella es nula, lo que, por el <a href="#/thm-caracterizacion-campos-conservativos" class="quarto-xref">Teorema&nbsp;11</a>, proporciona otra justificación del <a href="#/thm-condicion-suficiente-campo-conservativo" class="quarto-xref">Teorema&nbsp;9</a> en el plano.</p>
+</section></section>
+<section id="integrales-de-superficie-de-campos-vectoriales" class="title-slide slide level2 center">
+<h2>Integrales de superficie de campos vectoriales</h2>
+<p>Así como la integral de línea de un campo vectorial mide cuánto empuja el campo <em>a lo largo</em> de una curva, la integral de superficie mide cuánto atraviesa el campo una superficie. Si <span class="math inline">\(\mathbf{F}\)</span> es el campo de velocidades de un fluido, esta integral mide el volumen de fluido que atraviesa la superficie por unidad de tiempo, y por eso se le llama <em>flujo</em>.</p>
+<p>Para definirla necesitamos elegir en cada punto de la superficie un vector normal unitario <span class="math inline">\(\mathbf{n}\)</span> que varíe de forma continua, lo cual se conoce como <em>orientar</em> la superficie. Si la superficie es cerrada, como una esfera, se suele elegir la normal que apunta hacia el exterior.</p>
+</section>
+
+<section>
+<section id="section-11" class="title-slide slide level2 center">
+<h2></h2>
+<div id="def-flujo-campo-vectorial" class="theorem definition">
+<p><span class="theorem-title"><strong>Definición 13 (Flujo de un campo vectorial a través de una superficie)</strong></span> Dado un campo vectorial continuo <span class="math inline">\(\mathbf{F}:D\subseteq\mathbb{R}^3\to\mathbb{R}^3\)</span> y una superficie orientada <span class="math inline">\(S\)</span> contenida en <span class="math inline">\(D\)</span>, con vector normal unitario <span class="math inline">\(\mathbf{n}\)</span>, el <em>flujo</em> de <span class="math inline">\(\mathbf{F}\)</span> a través de <span class="math inline">\(S\)</span> es la integral de superficie</p>
+<p><span class="math display">\[
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS,
+\]</span></p>
+<p>donde <span class="math inline">\(dS\)</span> es el elemento de área de la superficie.</p>
+</div>
+</section>
+<section class="slide level3">
+
+<p>Si la superficie <span class="math inline">\(S\)</span> es la gráfica de una función <span class="math inline">\(z=f(x,y)\)</span> con derivadas parciales continuas sobre una región <span class="math inline">\(R\)</span>, el elemento de área es <span class="math inline">\(dS = \sqrt{f'_x(x,y)^2+f'_y(x,y)^2+1}\,dA\)</span>, y el vector <span class="math inline">\((-f'_x, -f'_y, 1)\)</span> es normal a la superficie y apunta hacia arriba. Por tanto, si orientamos la superficie hacia arriba,</p>
+<p><span class="math display">\[
+\mathbf{n}\,dS = \frac{(-f'_x, -f'_y, 1)}{\sqrt{f'^2_x+f'^2_y+1}}\sqrt{f'^2_x+f'^2_y+1}\,dA = (-f'_x, -f'_y, 1)\,dA,
+\]</span></p>
+<p>y el flujo puede calcularse mediante la integral doble</p>
+<p><span class="math display">\[
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_R \mathbf{F}(x,y,f(x,y))\cdot(-f'_x(x,y), -f'_y(x,y), 1)\,dA.
+\]</span></p>
+</section>
+<section class="slide level3">
+
+<div id="exm-flujo-semiesfera" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 29</strong></span> Calculemos el flujo del campo radial <span class="math inline">\(\mathbf{F}(x,y,z)=(x,y,z)\)</span> a través de la semiesfera superior de radio <span class="math inline">\(a\)</span> centrada en el origen, orientada hacia el exterior. Esta semiesfera es la gráfica de <span class="math inline">\(f(x,y)=\sqrt{a^2-x^2-y^2}\)</span> sobre el círculo <span class="math inline">\(R\)</span> de radio <span class="math inline">\(a\)</span>, y se tiene <span class="math inline">\(f'_x = -\frac{x}{f}\)</span> y <span class="math inline">\(f'_y = -\frac{y}{f}\)</span>, de modo que</p>
+<p><span class="math display">\[
+\mathbf{F}(x,y,f)\cdot(-f'_x, -f'_y, 1) = \frac{x^2}{f}+\frac{y^2}{f}+f = \frac{x^2+y^2+f^2}{f} = \frac{a^2}{\sqrt{a^2-x^2-y^2}}.
+\]</span></p>
+<p>Pasando a coordenadas polares se tiene</p>
+<p><span class="math display">\[
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_0^{2\pi}\int_0^a \frac{a^2}{\sqrt{a^2-r^2}}r\,dr\,d\theta = 2\pi a^2\left[-\sqrt{a^2-r^2}\right]_0^a = 2\pi a^3.
+\]</span></p>
+<p>Este resultado podía preverse, ya que en cada punto de la esfera el campo <span class="math inline">\(\mathbf{F}\)</span> es normal a la superficie con módulo <span class="math inline">\(a\)</span>, de modo que <span class="math inline">\(\mathbf{F}\cdot\mathbf{n}=a\)</span>, y el flujo es <span class="math inline">\(a\)</span> por el área de la semiesfera, <span class="math inline">\(2\pi a^2\)</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="teorema-de-la-divergencia" class="title-slide slide level2 center">
+<h2>Teorema de la divergencia</h2>
+<p>El teorema de la divergencia, también conocido como teorema de Gauss u Ostrogradski, relaciona el flujo de un campo a través de una superficie cerrada con la integral de su divergencia en el sólido que encierra.</p>
+<div id="thm-divergencia" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 13 (Teorema de la divergencia)</strong></span> Sea <span class="math inline">\(V\)</span> un sólido de <span class="math inline">\(\mathbb{R}^3\)</span> cuya frontera es una superficie cerrada <span class="math inline">\(S\)</span> suave a trozos y orientada hacia el exterior. Si <span class="math inline">\(\mathbf{F}\)</span> es un campo vectorial de clase <span class="math inline">\(C^1\)</span> en un abierto que contiene a <span class="math inline">\(V\)</span>, entonces</p>
+<p><span class="math display">\[
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_V \operatorname{div}\mathbf{F}\,dV.
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-teorema-divergencia" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 30</strong></span> El flujo del campo radial <span class="math inline">\(\mathbf{F}(x,y,z)=(x,y,z)\)</span> a través de la esfera completa de radio <span class="math inline">\(a\)</span> es, por simetría, el doble del obtenido en el ejemplo anterior, es decir, <span class="math inline">\(4\pi a^3\)</span>. Aplicando el teorema de la divergencia, como <span class="math inline">\(\operatorname{div}\mathbf{F}=3\)</span>, se obtiene lo mismo de forma mucho más sencilla:</p>
+<p><span class="math display">\[
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_V 3\,dV = 3\cdot\frac{4}{3}\pi a^3 = 4\pi a^3.
+\]</span></p>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-ley-gauss" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 31</strong></span> El campo eléctrico creado por una carga puntual <span class="math inline">\(q\)</span> situada en el origen es <span class="math inline">\(\mathbf{E}(\mathbf{r}) = \frac{q}{4\pi\varepsilon_0}\frac{\mathbf{r}}{|\mathbf{r}|^3}\)</span>. Sobre una esfera de radio <span class="math inline">\(a\)</span> centrada en el origen, <span class="math inline">\(\mathbf{E}\)</span> es normal a la superficie y <span class="math inline">\(\mathbf{E}\cdot\mathbf{n} = \frac{q}{4\pi\varepsilon_0 a^2}\)</span>, de modo que el flujo es</p>
+<p><span class="math display">\[
+\int_S \mathbf{E}\cdot\mathbf{n}\,dS = \frac{q}{4\pi\varepsilon_0 a^2}4\pi a^2 = \frac{q}{\varepsilon_0},
+\]</span></p>
+<p>que no depende del radio de la esfera. Más aún, si <span class="math inline">\(S\)</span> es cualquier otra superficie cerrada que encierra al origen, como <span class="math inline">\(\operatorname{div}\mathbf{E}=0\)</span> fuera del origen (<a href="#/exm-divergencia" class="quarto-xref">Ejemplo&nbsp;17</a>), aplicando el teorema de la divergencia a la región comprendida entre <span class="math inline">\(S\)</span> y una pequeña esfera centrada en el origen, se deduce que el flujo a través de <span class="math inline">\(S\)</span> es también <span class="math inline">\(\frac{q}{\varepsilon_0}\)</span>.</p>
+<p>Esta es la <a href="https://es.wikipedia.org/wiki/Ley_de_Gauss">ley de Gauss</a> del electromagnetismo: el flujo del campo eléctrico a través de cualquier superficie cerrada es igual a la carga encerrada dividida por <span class="math inline">\(\varepsilon_0\)</span>.</p>
+</div>
+</section></section>
+<section>
+<section id="teorema-de-stokes" class="title-slide slide level2 center">
+<h2>Teorema de Stokes</h2>
+<p>El teorema de Stokes generaliza el teorema de Green a superficies en el espacio, relacionando la circulación de un campo a lo largo de una curva cerrada con el flujo de su rotacional a través de cualquier superficie que tenga a esa curva como borde.</p>
+<div id="thm-stokes" class="theorem">
+<p><span class="theorem-title"><strong>Teorema 14 (Teorema de Stokes)</strong></span> Sea <span class="math inline">\(S\)</span> una superficie orientada, suave a trozos, cuyo borde es una curva cerrada simple <span class="math inline">\(C\)</span> suave a trozos, orientada de manera que, al recorrerla con la cabeza en la dirección de <span class="math inline">\(\mathbf{n}\)</span>, la superficie queda a la izquierda. Si <span class="math inline">\(\mathbf{F}\)</span> es un campo vectorial de clase <span class="math inline">\(C^1\)</span> en un abierto que contiene a <span class="math inline">\(S\)</span>, entonces</p>
+<p><span class="math display">\[
+\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_S (\operatorname{rot}\mathbf{F})\cdot\mathbf{n}\,dS.
+\]</span></p>
+</div>
+<div class="callout callout-note callout-style-simple">
+<div class="callout-body">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-content">
+<p>Cuando <span class="math inline">\(S\)</span> es una región plana del plano <span class="math inline">\(XY\)</span> con <span class="math inline">\(\mathbf{n}=\mathbf{k}\)</span>, se tiene <span class="math inline">\((\operatorname{rot}\mathbf{F})\cdot\mathbf{k} = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\)</span> y el teorema de Stokes se reduce al teorema de Green.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3">
+
+<div id="exm-teorema-stokes" class="theorem example">
+<p><span class="theorem-title"><strong>Ejemplo 32</strong></span> Consideremos el campo <span class="math inline">\(\mathbf{F}(x,y,z) = (-y, x, 0)\)</span> y la semiesfera superior <span class="math inline">\(S\)</span> de radio <span class="math inline">\(1\)</span> orientada hacia el exterior, cuyo borde es la circunferencia unidad <span class="math inline">\(C\)</span> del plano <span class="math inline">\(XY\)</span> recorrida en sentido antihorario. La circulación a lo largo de <span class="math inline">\(C\)</span>, parametrizada por <span class="math inline">\(\mathbf{r}(t) = (\cos(t), \operatorname{sen}(t), 0)\)</span>, <span class="math inline">\(t\in[0,2\pi]\)</span>, es</p>
+<p><span class="math display">\[
+\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} (-\operatorname{sen}(t), \cos(t), 0)\cdot(-\operatorname{sen}(t), \cos(t), 0)\,dt = \int_0^{2\pi} 1\,dt = 2\pi.
+\]</span></p>
+<p>Por otro lado, <span class="math inline">\(\operatorname{rot}\mathbf{F} = (0,0,2)\)</span>, y usando la fórmula del flujo para la gráfica de <span class="math inline">\(f(x,y)=\sqrt{1-x^2-y^2}\)</span> sobre el círculo unidad <span class="math inline">\(R\)</span>,</p>
+<p><span class="math display">\[
+\int_S (\operatorname{rot}\mathbf{F})\cdot\mathbf{n}\,dS = \int_R (0,0,2)\cdot(-f'_x, -f'_y, 1)\,dA = \int_R 2\,dA = 2\pi,
+\]</span></p>
+<p>tal y como asegura el teorema de Stokes. Obsérvese que habríamos obtenido el mismo resultado con cualquier otra superficie con el mismo borde, por ejemplo, el propio círculo unidad del plano <span class="math inline">\(XY\)</span>.</p>
+</div>
+</section></section>
+<section id="section-12" class="title-slide slide level2 center">
+<h2></h2>
+<div class="callout callout-tip callout-titled callout-style-simple">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Resumen de los teoremas fundamentales</strong></p>
+</div>
+<div class="callout-content">
+<p>Los teoremas fundamental de las integrales de línea, de Green, de Stokes y de la divergencia tienen todos la misma estructura que el teorema fundamental del cálculo: la integral de una “derivada” de un campo (gradiente, rotacional o divergencia) sobre una región es igual a la integral del propio campo sobre la frontera de esa región.</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Teorema</th>
+<th style="text-align: left;">Región</th>
+<th style="text-align: left;">Frontera</th>
+<th style="text-align: left;">Derivada</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Fundamental del cálculo</td>
+<td style="text-align: left;">Intervalo <span class="math inline">\([a,b]\)</span></td>
+<td style="text-align: left;">Puntos <span class="math inline">\(a\)</span> y <span class="math inline">\(b\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(f'\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Fundamental de las integrales de línea</td>
+<td style="text-align: left;">Curva <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;">Extremos de <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\nabla f\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Green</td>
+<td style="text-align: left;">Región plana <span class="math inline">\(R\)</span></td>
+<td style="text-align: left;">Curva cerrada <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Stokes</td>
+<td style="text-align: left;">Superficie <span class="math inline">\(S\)</span></td>
+<td style="text-align: left;">Curva cerrada <span class="math inline">\(C\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{rot}\mathbf{F}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Divergencia</td>
+<td style="text-align: left;">Sólido <span class="math inline">\(V\)</span></td>
+<td style="text-align: left;">Superficie cerrada <span class="math inline">\(S\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{div}\mathbf{F}\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="img/logos/sticker.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p><a href="https://aprendeconalf.es/analisis-manual" class="uri">https://aprendeconalf.es/analisis-manual</a></p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/search/search.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="15-campos-vectoriales_files/libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\"><kbd>b</kbd> Toggle Chalkboard</a></li>\n<li class=\"slide-tool-item\" data-item=\"6\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\"><kbd>c</kbd> Toggle Notes Canvas</a></li>\n<li class=\"slide-tool-item\" data-item=\"7\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\"><kbd>d</kbd> Download Drawings</a></li>\n<li class=\"slide-tool-item\" data-item=\"8\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true},
+'chalkboard': {"buttons":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'default',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'convex',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'fast',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1050,
+
+        height: 700,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copiado");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copiado");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

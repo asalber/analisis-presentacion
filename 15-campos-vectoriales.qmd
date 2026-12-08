@@ -1,0 +1,1364 @@
+---
+title: Campos vectoriales
+subtitle: Análisis Matemático
+author: "Alfredo Sánchez Alberca &nbsp; [{{< fa envelope >}}](mailto:asalber@ceu.es) [{{< fa brands twitter >}}](https://twitter.com/aprendeconalf) [{{< fa home >}}](https://aprendeconalf.es)"
+institute: Universidad CEU San Pablo
+logo: img/logos/sticker.png
+lang: es
+fig-align: center
+navigation-mode: vertical
+slide-level: 3
+---
+
+## Campos vectoriales
+
+:::{#def-campo-vectorial}
+## Campo vectorial
+Un _campo vectorial_ o _función vectorial de varias variables_ es una función $\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m$ que asigna a cada punto $(x_1,\ldots,x_n)\in D$ un vector
+
+$$
+\mathbf{F}(x_1,\ldots, x_n) = (F_1(x_1,\ldots,x_n), \ldots, F_m(x_1,\ldots,x_n))\in \mathbb{R}^m,
+$$
+
+donde $F_i:D\subseteq \mathbb{R}^n\to \mathbb{R}$, $i=1,\ldots,m$, son funciones de $n$ variables conocidas como _funciones componentes_ o _funciones coordenadas_ de $\mathbf{F}$. El conjunto $D$ es el _dominio_ del campo.
+:::
+
+---
+
+Así pues, un campo vectorial no es más que un vector de $m$ campos escalares, y muchas de sus propiedades se deducen de las propiedades de sus funciones componentes.
+
+:::{.callout-note}
+Las funciones vectoriales de una variable real corresponden al caso $n=1$, y las funciones de varias variables corresponden al caso $m=1$.
+:::
+
+En el plano $\mathbf{F}:\mathbb{R}^2\to \mathbb{R}^2$, y en el espacio $\mathbf{F}:\mathbb{R}^3\to \mathbb{R}^3$, siguiendo la notación habitual en Física, se suele escribir
+
+\begin{align*}
+\mathbf{F}(x,y) &= P(x,y)\mathbf{i} + Q(x,y)\mathbf{j},\\
+\mathbf{F}(x,y,z) &= P(x,y,z)\mathbf{i} + Q(x,y,z)\mathbf{j} + R(x,y,z)\mathbf{k}.
+\end{align*}
+
+---
+
+:::{#exm-campo-vectorial}
+Un ejemplo conocido de campo vectorial es el gradiente de una función de varias variables. Por ejemplo, para la función $f(x,y) = xy+\frac{x^2}{2}$, el gradiente es el campo vectorial
+
+$$
+\nabla f(x,y)=\left(\frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}\right)=(x+y,x).
+$$
+
+Este campo vectorial nos da en cada punto del plano $(x,y)$ la dirección de mayor crecimiento de $f$.
+:::
+
+---
+
+:::{#exm-campos-vectoriales-aplicados}
+Veamos algunos ejemplos de campos vectoriales que aparecen en distintas disciplinas.
+
+- **Campo gravitatorio**. Según la [ley de gravitación universal de Newton](https://es.wikipedia.org/wiki/Ley_de_gravitaci%C3%B3n_universal), un objeto de masa $M$ situado en el origen de coordenadas atrae a otro objeto de masa $m$ situado en el punto $\mathbf{r}=(x,y,z)$ con una fuerza
+
+  $$
+  \mathbf{F}(x,y,z) = -\frac{GMm}{|\mathbf{r}|^3}\mathbf{r} = -\frac{GMm}{(x^2+y^2+z^2)^{3/2}}(x,y,z),
+  $$
+
+  donde $G$ es la constante de gravitación universal. Sus vectores apuntan siempre hacia el origen y su módulo, $\frac{GMm}{|\mathbf{r}|^2}$, es inversamente proporcional al cuadrado de la distancia al origen. El campo eléctrico creado por una carga puntual tiene exactamente la misma forma ([ley de Coulomb](https://es.wikipedia.org/wiki/Ley_de_Coulomb)).
+:::
+
+---
+
+- **Campo de velocidades de un fluido**. Si un fluido gira como un sólido rígido alrededor del eje $Z$ con velocidad angular constante $\omega$, la velocidad de la partícula de fluido situada en el punto $(x,y,z)$ es
+
+  $$
+  \mathbf{v}(x,y,z) = (-\omega y, \omega x, 0).
+  $$
+
+- **Sistema de demanda**. En Economía, si las cantidades demandadas de dos bienes $q_1$ y $q_2$ dependen de los precios de ambos bienes $p_1$ y $p_2$, el sistema de demanda es un campo vectorial $\mathbf{Q}:\mathbb{R}^2\to \mathbb{R}^2$, por ejemplo
+
+  $$
+  \mathbf{Q}(p_1,p_2) = (q_1(p_1,p_2), q_2(p_1,p_2)) = (120 - 3p_1 + p_2, 80 + 2p_1 - 4p_2).
+  $$
+
+- **Cambio de coordenadas**. La transformación que pasa de coordenadas polares a coordenadas cartesianas en el plano es el campo vectorial
+
+  $$
+  \mathbf{T}(r,\theta) = (r\cos(\theta), r\operatorname{sen}(\theta)).
+  $$
+
+## Representación gráfica de campos vectoriales
+
+Aunque un campo vectorial está formado por infinitos vectores, para darnos una idea aproximada de la forma que tiene el campo, podemos representar los vectores del campo en una muestra de puntos, dibujando el vector $\mathbf{F}(x,y)$ con origen en el punto $(x,y)$.
+
+:::{#exm-representacion-grafica-campo-vectorial}
+Para el campo vectorial $\mathbf{F}(x,y)=(x+y,x)$ podemos representar los vectores correspondientes a los puntos $(1,0),(0,1),(-1,0),(0,-1)$.
+
+:::: {.columns}
+::: {.column width="40%"}
+\begin{align*}
+\mathbf{F}(1,0) &= (1, 1)\\
+\mathbf{F}(0,1) &= (1, 0)\\
+\mathbf{F}(-1,0) &= (-1, -1)\\
+\mathbf{F}(0,-1) &= (-1, 0)
+\end{align*}
+:::
+
+::: {.column width="60%"}
+![Representación gráfica de un campo vectorial.](img/campos-vectoriales/campo-vectorial.svg){width=350}
+:::
+::::
+:::
+
+---
+
+Cuando se representa el campo en una malla de puntos, los vectores suelen escalarse para que no se solapen, de manera que lo que importa es su dirección y su longitud relativa.
+
+:::{#exm-campos-radial-rotacional}
+El campo vectorial $\mathbf{F}(x,y)=(x,y)$ asigna a cada punto su propio vector de posición, por lo que todos los vectores apuntan en dirección opuesta al origen y su longitud crece al alejarse de él. Se dice que es un _campo radial_.
+
+![Campo radial $\mathbf{F}(x,y)=(x,y)$.](img/campos-vectoriales/campo-radial.svg){width=350}
+:::
+
+---
+
+Por otro lado, el campo $\mathbf{G}(x,y)=(-y,x)$ asigna a cada punto un vector perpendicular a su vector de posición, ya que $(x,y)\cdot(-y,x)=0$, y con el mismo módulo $\sqrt{x^2+y^2}$. Este campo describe un movimiento de rotación en sentido antihorario alrededor del origen.
+
+![Campo rotacional $\mathbf{G}(x,y)=(-y,x)$ y algunas de sus líneas de flujo.](img/campos-vectoriales/campo-rotacional.svg){width=350}
+
+## Líneas de flujo
+
+Si un campo vectorial $\mathbf{F}$ representa la velocidad de un fluido, resulta natural preguntarse qué trayectoria seguirá una partícula que se deja en el fluido.
+
+:::{#def-linea-flujo}
+## Línea de flujo
+Dado un campo vectorial $\mathbf{F}:D\subseteq\mathbb{R}^n\to \mathbb{R}^n$, una _línea de flujo_ o _curva integral_ de $\mathbf{F}$ es la trayectoria de una función vectorial $\mathbf{r}(t)$ tal que, para todo $t$,
+
+$$
+\mathbf{r}'(t) = \mathbf{F}(\mathbf{r}(t)).
+$$
+:::
+
+Es decir, el campo es tangente a las líneas de flujo en cada punto.
+
+:::{.callout-note}
+El cálculo de las líneas de flujo requiere resolver un sistema de ecuaciones diferenciales, pero en algunos casos sencillos es fácil comprobar que una trayectoria es una línea de flujo.
+:::
+
+---
+
+:::{#exm-lineas-flujo}
+Para el campo rotacional $\mathbf{G}(x,y)=(-y,x)$, la función vectorial $\mathbf{r}(t)=(a\cos(t), a\operatorname{sen}(t))$, con $a>0$, cumple
+
+$$
+\mathbf{r}'(t) = (-a\operatorname{sen}(t), a\cos(t)) = \mathbf{G}(a\cos(t), a\operatorname{sen}(t)) = \mathbf{G}(\mathbf{r}(t)),
+$$
+
+por lo que las líneas de flujo de este campo son circunferencias centradas en el origen, recorridas en sentido antihorario.
+
+Del mismo modo, para el campo radial $\mathbf{F}(x,y)=(x,y)$, la función vectorial $\mathbf{r}(t)=(x_0e^t, y_0e^t)$ cumple $\mathbf{r}'(t)=(x_0e^t, y_0e^t)=\mathbf{F}(\mathbf{r}(t))$, por lo que sus líneas de flujo son semirrectas que salen del origen.
+:::
+
+## Límites y continuidad de campos vectoriales
+
+:::{#def-limite-campo-vectorial}
+## Límite de un campo vectorial
+Dado un campo vectorial $\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m$ y un punto $\mathbf{a}$ de acumulación de $D$, se dice que el _límite_ de $\mathbf{F}$ cuando $\mathbf{x}$ tiende a $\mathbf{a}$ es el vector $\mathbf{L}\in\mathbb{R}^m$, y se escribe
+
+$$
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{L},
+$$
+
+si para cualquier $\varepsilon>0$ existe un $\delta>0$ tal que $|\mathbf{F}(\mathbf{x})-\mathbf{L}|<\varepsilon$ para todo $\mathbf{x}\in D$ con $0<|\mathbf{x}-\mathbf{a}|<\delta$.
+:::
+
+##
+
+:::{#thm-limite-campo-vectorial-componentes}
+Dado un campo vectorial $\mathbf{F}=(F_1,\ldots,F_m)$ y un vector $\mathbf{L}=(L_1,\ldots,L_m)$,
+
+$$
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{L} \Leftrightarrow \lim_{\mathbf{x}\to\mathbf{a}}F_i(\mathbf{x}) = L_i\quad \forall i=1,\ldots,m.
+$$
+:::
+
+---
+
+:::{#exm-limite-campo-vectorial}
+Calculemos el límite del campo vectorial $\mathbf{F}(x,y) = \left(\frac{x^2y}{x^2+y^2}, e^{x+y}\right)$ en el punto $(0,0)$. Para la primera componente se tiene
+
+$$
+0\leq \left|\frac{x^2y}{x^2+y^2}\right| = \frac{x^2}{x^2+y^2}|y| \leq |y| \xrightarrow{(x,y)\to(0,0)} 0,
+$$
+
+de manera que $\lim_{(x,y)\to(0,0)} \frac{x^2y}{x^2+y^2} = 0$. Y para la segunda componente, como la función exponencial es continua, $\lim_{(x,y)\to(0,0)} e^{x+y} = e^0 = 1$. Por tanto,
+
+$$
+\lim_{(x,y)\to(0,0)} \mathbf{F}(x,y) = (0, 1).
+$$
+:::
+
+##
+
+:::{#def-campo-vectorial-continuo}
+## Campo vectorial continuo
+Se dice que un campo vectorial $\mathbf{F}:D\subseteq \mathbb{R}^n\to \mathbb{R}^m$ es _continuo_ en un punto $\mathbf{a}\in D$ si
+
+$$
+\lim_{\mathbf{x}\to\mathbf{a}}\mathbf{F}(\mathbf{x}) = \mathbf{F}(\mathbf{a}).
+$$
+
+Y se dice que $\mathbf{F}$ es continuo en $D$ si lo es en todos los puntos de $D$.
+:::
+
+Como consecuencia inmediata del @thm-limite-campo-vectorial-componentes se tiene el siguiente resultado.
+
+:::{#cor-continuidad-campo-vectorial-componentes}
+Un campo vectorial $\mathbf{F}=(F_1,\ldots,F_m)$ es continuo en $\mathbf{a}$ si y solo si todas sus funciones componentes $F_1,\ldots,F_m$ son continuas en $\mathbf{a}$.
+:::
+
+---
+
+:::{#exm-continuidad-campo-vectorial}
+El campo vectorial
+
+$$
+\mathbf{F}(x,y) =
+\begin{cases}
+\left(\frac{x^2y}{x^2+y^2}, e^{x+y}\right) & \mbox{si } (x,y)\neq (0,0)\\
+(0,1) & \mbox{si } (x,y)=(0,0)
+\end{cases}
+$$
+
+es continuo en todo $\mathbb{R}^2$, ya que sus componentes son continuas en todos los puntos distintos de $(0,0)$ por ser cocientes y composiciones de funciones continuas con denominador no nulo, y en $(0,0)$ el límite coincide con el valor del campo, como hemos visto en el ejemplo anterior.
+:::
+
+:::{.callout-note}
+La suma de campos vectoriales continuos, el producto de un campo escalar continuo por un campo vectorial continuo, y la composición de campos vectoriales continuos son también continuos.
+:::
+
+## Derivadas parciales y matriz jacobiana
+
+:::{#def-matriz-jacobiana}
+## Matriz jacobiana
+Dado un campo vectorial $\mathbf{F}=(F_1,\ldots,F_m):D\subseteq\mathbb{R}^n\to\mathbb{R}^m$ cuyas funciones componentes tienen derivadas parciales en el punto $\mathbf{a}\in D$, se llama _matriz jacobiana_ de $\mathbf{F}$ en $\mathbf{a}$ a la matriz $m\times n$
+
+$$
+J\mathbf{F}(\mathbf{a}) =
+\begin{pmatrix}
+\nabla F_1(\mathbf{a}) \\
+\vdots \\
+\nabla F_m(\mathbf{a})
+\end{pmatrix}
+=
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial F_1}{\partial x_n}(\mathbf{a}) \\
+\vdots & \ddots & \vdots \\
+\dfrac{\partial F_m}{\partial x_1}(\mathbf{a}) & \cdots & \dfrac{\partial F_m}{\partial x_n}(\mathbf{a})
+\end{pmatrix}.
+$$
+
+Cuando $n=m$, la matriz jacobiana es cuadrada y su determinante se llama _determinante jacobiano_ o simplemente _jacobiano_ de $\mathbf{F}$ en $\mathbf{a}$, y también se denota
+
+$$
+\frac{\partial(F_1,\ldots,F_n)}{\partial(x_1,\ldots,x_n)}(\mathbf{a}) = \det(J\mathbf{F}(\mathbf{a})).
+$$
+:::
+
+---
+
+:::{.callout-note}
+La matriz jacobiana unifica las derivadas que hemos estudiado hasta ahora:
+
+- Si $m=1$, es decir, $f:\mathbb{R}^n\to\mathbb{R}$ es un campo escalar, la matriz jacobiana es una matriz fila que coincide con el gradiente $\nabla f$.
+- Si $n=1$, es decir, $\mathbf{f}:\mathbb{R}\to\mathbb{R}^m$ es una función vectorial de una variable real, la matriz jacobiana es una matriz columna que coincide con la derivada $\mathbf{f}'(t)$.
+- Si $n=m=1$, la matriz jacobiana se reduce a la derivada $f'(x)$ de una función real de variable real.
+:::
+
+---
+
+:::{#exm-matriz-jacobiana}
+La matriz jacobiana del campo vectorial $\mathbf{F}(x,y)=(x^2y, xe^y)$ es
+
+$$
+J\mathbf{F}(x,y) =
+\begin{pmatrix}
+\dfrac{\partial}{\partial x}(x^2y) & \dfrac{\partial}{\partial y}(x^2y) \\
+\dfrac{\partial}{\partial x}(xe^y) & \dfrac{\partial}{\partial y}(xe^y)
+\end{pmatrix}
+=
+\begin{pmatrix}
+2xy & x^2 \\
+e^y & xe^y
+\end{pmatrix},
+$$
+
+y su jacobiano es $\det(J\mathbf{F}(x,y)) = 2x^2ye^y - x^2e^y = x^2e^y(2y-1)$. En el punto $(1,0)$ se tiene
+
+$$
+J\mathbf{F}(1,0) =
+\begin{pmatrix}
+0 & 1 \\
+1 & 1
+\end{pmatrix},
+\qquad
+\det(J\mathbf{F}(1,0)) = -1.
+$$
+:::
+
+## Diferenciabilidad
+
+:::{#def-campo-vectorial-diferenciable}
+## Campo vectorial diferenciable
+Se dice que un campo vectorial $\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^m$ es _diferenciable_ en un punto $\mathbf{a}$ interior de $D$ si existe una matriz $A$ de tamaño $m\times n$ tal que
+
+$$
+\lim_{\mathbf{h}\to\mathbf{0}} \frac{|\mathbf{F}(\mathbf{a}+\mathbf{h}) - \mathbf{F}(\mathbf{a}) - A\mathbf{h}|}{|\mathbf{h}|} = 0,
+$$
+
+donde $\mathbf{h}$ se considera como un vector columna. La aplicación lineal $\mathbf{h}\mapsto A\mathbf{h}$ se llama _diferencial_ de $\mathbf{F}$ en $\mathbf{a}$.
+:::
+
+##
+
+:::{#thm-diferenciabilidad-campo-vectorial-componentes}
+Un campo vectorial $\mathbf{F}=(F_1,\ldots,F_m)$ es diferenciable en $\mathbf{a}$ si y solo si todas sus funciones componentes $F_i$ son diferenciables en $\mathbf{a}$. En tal caso, la matriz $A$ de la definición anterior es la matriz jacobiana $J\mathbf{F}(\mathbf{a})$.
+:::
+
+:::{#cor-diferenciabilidad-campo-vectorial}
+Si todas las derivadas parciales $\frac{\partial F_i}{\partial x_j}$ de un campo vectorial $\mathbf{F}$ existen y son continuas en un entorno de $\mathbf{a}$, entonces $\mathbf{F}$ es diferenciable en $\mathbf{a}$.
+:::
+
+Un campo vectorial con derivadas parciales continuas en un conjunto abierto $D$ se dice que es _de clase $C^1$_ en $D$. Si además sus derivadas parciales de segundo orden son continuas, se dice que es _de clase $C^2$_, y así sucesivamente.
+
+##
+
+:::{#prp-diferenciable-continuo}
+Si un campo vectorial $\mathbf{F}$ es diferenciable en $\mathbf{a}$, entonces es continuo en $\mathbf{a}$.
+:::
+
+## Aproximación lineal de un campo vectorial
+
+La definición de diferenciabilidad nos dice que, para $\mathbf{x}$ cerca de $\mathbf{a}$,
+
+$$
+\mathbf{F}(\mathbf{x}) \approx \mathbf{F}(\mathbf{a}) + J\mathbf{F}(\mathbf{a})(\mathbf{x}-\mathbf{a}),
+$$
+
+es decir, el campo vectorial se comporta localmente como una aplicación lineal (más una traslación), y la matriz de esa aplicación lineal es la matriz jacobiana.
+
+---
+
+:::{#exm-aproximacion-lineal-campo-vectorial}
+Para el campo $\mathbf{F}(x,y)=(x^2y, xe^y)$ del @exm-matriz-jacobiana, se tiene $\mathbf{F}(1,0)=(0,1)$, de manera que la aproximación lineal de $\mathbf{F}$ en el punto $(1.1, -0.1)$ es
+
+$$
+\mathbf{F}(1.1,-0.1) \approx
+\begin{pmatrix} 0 \\ 1 \end{pmatrix}
++
+\begin{pmatrix}
+0 & 1 \\
+1 & 1
+\end{pmatrix}
+\begin{pmatrix} 0.1 \\ -0.1 \end{pmatrix}
+=
+\begin{pmatrix} -0.1 \\ 1 \end{pmatrix},
+$$
+
+mientras que el valor exacto es $\mathbf{F}(1.1,-0.1) = (-0.121, 0.9953\ldots)$.
+:::
+
+---
+
+:::{#exm-jacobiana-demanda}
+En el sistema de demanda del @exm-campos-vectoriales-aplicados, $\mathbf{Q}(p_1,p_2) = (120 - 3p_1 + p_2, 80 + 2p_1 - 4p_2)$, la matriz jacobiana es
+
+$$
+J\mathbf{Q}(p_1,p_2) =
+\begin{pmatrix}
+\dfrac{\partial q_1}{\partial p_1} & \dfrac{\partial q_1}{\partial p_2} \\
+\dfrac{\partial q_2}{\partial p_1} & \dfrac{\partial q_2}{\partial p_2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-3 & 1 \\
+2 & -4
+\end{pmatrix}.
+$$
+
+Los elementos de la diagonal son negativos, lo que indica que la demanda de cada bien disminuye al aumentar su propio precio. Los elementos fuera de la diagonal son positivos, lo que indica que al aumentar el precio de uno de los bienes aumenta la demanda del otro, es decir, se trata de _bienes sustitutivos_. Si fuesen negativos, se trataría de _bienes complementarios_.
+:::
+
+## Interpretación geométrica del jacobiano
+
+Cuando $\mathbf{F}:\mathbb{R}^2\to\mathbb{R}^2$, la aproximación lineal transforma un pequeño rectángulo de lados $\Delta x$ y $\Delta y$ con vértice en $\mathbf{a}$ en, aproximadamente, el paralelogramo generado por los vectores $\frac{\partial \mathbf{F}}{\partial x}(\mathbf{a})\Delta x$ y $\frac{\partial \mathbf{F}}{\partial y}(\mathbf{a})\Delta y$, que son las columnas de la matriz jacobiana multiplicadas por $\Delta x$ y $\Delta y$ respectivamente. El área de este paralelogramo es $|\det(J\mathbf{F}(\mathbf{a}))|\Delta x\Delta y$.
+
+:::{.callout-important}
+El valor absoluto del jacobiano mide el factor por el que el campo multiplica las áreas (o los volúmenes, en $\mathbb{R}^3$) en un entorno del punto, y su signo indica si el campo conserva o invierte la orientación.
+:::
+
+---
+
+:::{#exm-jacobiano-coordenadas-polares}
+Para la transformación de coordenadas polares a cartesianas $\mathbf{T}(r,\theta) = (r\cos(\theta), r\operatorname{sen}(\theta))$, se tiene
+
+$$
+\frac{\partial(x,y)}{\partial(r,\theta)} =
+\begin{vmatrix}
+\cos(\theta) & -r\operatorname{sen}(\theta) \\
+\operatorname{sen}(\theta) & r\cos(\theta)
+\end{vmatrix}
+= r\cos(\theta)^2 + r\operatorname{sen}(\theta)^2 = r.
+$$
+
+Esto explica el factor $r$ que aparece en las integrales dobles en coordenadas polares: un pequeño rectángulo de lados $\Delta r$ y $\Delta \theta$ en el plano $(r,\theta)$ se transforma en un sector de corona de área aproximada $r\,\Delta r\,\Delta\theta$, de modo que $dA = r\,dr\,d\theta$.
+:::
+
+---
+
+Del mismo modo, para la transformación de coordenadas esféricas a cartesianas en el espacio,
+
+$$
+\mathbf{T}(\rho,\theta,\varphi) = (\rho\operatorname{sen}(\varphi)\cos(\theta), \rho\operatorname{sen}(\varphi)\operatorname{sen}(\theta), \rho\cos(\varphi)),
+$$
+
+con $\rho\geq 0$, $\theta\in[0,2\pi)$ y $\varphi\in[0,\pi]$, puede comprobarse que el valor absoluto del jacobiano es $\rho^2\operatorname{sen}(\varphi)$, por lo que el elemento de volumen en coordenadas esféricas es $dV=\rho^2\operatorname{sen}(\varphi)\,d\rho\,d\theta\,d\varphi$.
+
+##
+
+:::{#thm-cambio-variables-integrales-multiples}
+## Cambio de variables
+Sea $\mathbf{T}:U\subseteq\mathbb{R}^n\to\mathbb{R}^n$ un campo vectorial de clase $C^1$ e inyectivo en una región $S\subseteq U$, con jacobiano no nulo en el interior de $S$, y sea $R=\mathbf{T}(S)$. Si $f$ es una función continua en $R$, entonces
+
+$$
+\int_R f(\mathbf{x})\,d\mathbf{x} = \int_S f(\mathbf{T}(\mathbf{u}))\,|\det(J\mathbf{T}(\mathbf{u}))|\,d\mathbf{u}.
+$$
+:::
+
+:::{.callout-note}
+Este teorema generaliza el método de sustitución de las integrales de una variable.
+:::
+
+## Regla de la cadena
+
+:::{#thm-regla-cadena-campos-vectoriales}
+## Regla de la cadena
+Sean $\mathbf{F}:U\subseteq\mathbb{R}^n\to\mathbb{R}^m$ y $\mathbf{G}:V\subseteq\mathbb{R}^m\to\mathbb{R}^p$ dos campos vectoriales tales que $\mathbf{F}(U)\subseteq V$. Si $\mathbf{F}$ es diferenciable en $\mathbf{a}$ y $\mathbf{G}$ es diferenciable en $\mathbf{F}(\mathbf{a})$, entonces $\mathbf{G}\circ\mathbf{F}$ es diferenciable en $\mathbf{a}$ y
+
+$$
+J(\mathbf{G}\circ\mathbf{F})(\mathbf{a}) = J\mathbf{G}(\mathbf{F}(\mathbf{a}))\, J\mathbf{F}(\mathbf{a}).
+$$
+:::
+
+La derivada de la composición es el producto de las derivadas, aunque ahora se trata de un producto de matrices.
+
+---
+
+Escrita componente a componente, si $z_k = G_k(y_1,\ldots,y_m)$ e $y_i = F_i(x_1,\ldots,x_n)$, la regla de la cadena dice que
+
+$$
+\frac{\partial z_k}{\partial x_j} = \frac{\partial z_k}{\partial y_1}\frac{\partial y_1}{\partial x_j} + \cdots + \frac{\partial z_k}{\partial y_m}\frac{\partial y_m}{\partial x_j},
+$$
+
+es decir, para derivar respecto de $x_j$ hay que sumar las contribuciones de todos los caminos a través de los cuales $x_j$ influye en $z_k$.
+
+---
+
+:::{#exm-regla-cadena-campos-vectoriales}
+Sean $\mathbf{F}(x,y) = (x+y, xy)$ y $\mathbf{G}(u,v) = (u^2-v, uv)$. Para calcular la matriz jacobiana de $\mathbf{G}\circ\mathbf{F}$ en el punto $(1,2)$, calculamos primero $\mathbf{F}(1,2)=(3,2)$ y las matrices jacobianas
+
+$$
+J\mathbf{F}(x,y) =
+\begin{pmatrix}
+1 & 1 \\
+y & x
+\end{pmatrix},
+\qquad
+J\mathbf{G}(u,v) =
+\begin{pmatrix}
+2u & -1 \\
+v & u
+\end{pmatrix}.
+$$
+
+Aplicando la regla de la cadena se tiene
+
+$$
+J(\mathbf{G}\circ\mathbf{F})(1,2) = J\mathbf{G}(3,2)\, J\mathbf{F}(1,2) =
+\begin{pmatrix}
+6 & -1 \\
+2 & 3
+\end{pmatrix}
+\begin{pmatrix}
+1 & 1 \\
+2 & 1
+\end{pmatrix}
+=
+\begin{pmatrix}
+4 & 5 \\
+8 & 5
+\end{pmatrix}.
+$$
+:::
+
+---
+
+Podemos comprobar el resultado calculando directamente la composición
+
+$$
+(\mathbf{G}\circ\mathbf{F})(x,y) = ((x+y)^2 - xy, (x+y)xy) = (x^2+xy+y^2, x^2y+xy^2),
+$$
+
+cuya matriz jacobiana es
+
+$$
+J(\mathbf{G}\circ\mathbf{F})(x,y) =
+\begin{pmatrix}
+2x+y & x+2y \\
+2xy+y^2 & x^2+2xy
+\end{pmatrix},
+$$
+
+que en el punto $(1,2)$ vale lo mismo.
+
+---
+
+:::{#exm-regla-cadena-coordenadas-polares}
+Si $z=f(x,y)$ y expresamos $x$ e $y$ en coordenadas polares, $x=r\cos(\theta)$ e $y=r\operatorname{sen}(\theta)$, la regla de la cadena nos da
+
+\begin{align*}
+\frac{\partial z}{\partial r} &= \frac{\partial z}{\partial x}\frac{\partial x}{\partial r} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial r} = \frac{\partial z}{\partial x}\cos(\theta) + \frac{\partial z}{\partial y}\operatorname{sen}(\theta),\\
+\frac{\partial z}{\partial \theta} &= \frac{\partial z}{\partial x}\frac{\partial x}{\partial \theta} + \frac{\partial z}{\partial y}\frac{\partial y}{\partial \theta} = -\frac{\partial z}{\partial x}r\operatorname{sen}(\theta) + \frac{\partial z}{\partial y}r\cos(\theta).
+\end{align*}
+
+Por ejemplo, si $f(x,y)=x^2+y^2$, entonces
+
+\begin{align*}
+\frac{\partial z}{\partial r} &= 2x\cos(\theta) + 2y\operatorname{sen}(\theta) = 2r\cos(\theta)^2+2r\operatorname{sen}(\theta)^2 = 2r, \\
+\frac{\partial z}{\partial \theta} &= -2xr\operatorname{sen}(\theta) + 2yr\cos(\theta) = 0,
+\end{align*}
+
+lo que concuerda con que $z = r^2$ en coordenadas polares.
+:::
+
+## Teorema de la función inversa
+
+:::{#thm-funcion-inversa}
+## Teorema de la función inversa
+Sea $\mathbf{F}:U\subseteq\mathbb{R}^n\to\mathbb{R}^n$ un campo vectorial de clase $C^1$ en un abierto $U$ y $\mathbf{a}\in U$ tal que
+
+$$
+\det(J\mathbf{F}(\mathbf{a}))\neq 0.
+$$
+
+Entonces existen un abierto $V\subseteq U$ que contiene a $\mathbf{a}$ y un abierto $W$ que contiene a $\mathbf{F}(\mathbf{a})$, tales que $\mathbf{F}:V\to W$ es biyectiva y su inversa $\mathbf{F}^{-1}:W\to V$ es también de clase $C^1$. Además,
+
+$$
+J\mathbf{F}^{-1}(\mathbf{F}(\mathbf{a})) = \left(J\mathbf{F}(\mathbf{a})\right)^{-1}.
+$$
+:::
+
+:::{.callout-important}
+El teorema de la función inversa es un resultado _local_: garantiza que el campo es invertible en un entorno del punto, pero no en todo su dominio. Por ejemplo, el campo $\mathbf{F}(x,y)=(e^x\cos(y), e^x\operatorname{sen}(y))$ tiene jacobiano $e^{2x}\neq 0$ en todo $\mathbb{R}^2$, y sin embargo no es inyectivo, ya que $\mathbf{F}(x,y)=\mathbf{F}(x,y+2\pi)$.
+:::
+
+---
+
+:::{#exm-funcion-inversa-coordenadas-polares}
+La transformación de coordenadas polares $\mathbf{T}(r,\theta)=(r\cos(\theta), r\operatorname{sen}(\theta))$ tiene jacobiano $r$, que es distinto de cero siempre que $r>0$. Por tanto, en un entorno de cualquier punto que no sea el origen, podemos expresar $r$ y $\theta$ como funciones de $x$ e $y$, y la matriz jacobiana de esta inversa es
+
+$$
+\begin{pmatrix}
+\dfrac{\partial r}{\partial x} & \dfrac{\partial r}{\partial y} \\
+\dfrac{\partial \theta}{\partial x} & \dfrac{\partial \theta}{\partial y}
+\end{pmatrix}
+=
+\begin{pmatrix}
+\cos(\theta) & -r\operatorname{sen}(\theta) \\
+\operatorname{sen}(\theta) & r\cos(\theta)
+\end{pmatrix}^{-1}
+=
+\begin{pmatrix}
+\cos(\theta) & \operatorname{sen}(\theta) \\
+-\dfrac{\operatorname{sen}(\theta)}{r} & \dfrac{\cos(\theta)}{r}
+\end{pmatrix}.
+$$
+
+Así, por ejemplo, $\frac{\partial \theta}{\partial x} = -\frac{\operatorname{sen}(\theta)}{r} = -\frac{y}{x^2+y^2}$, que es lo mismo que se obtiene derivando directamente $\theta = \operatorname{arctg}\left(\frac{y}{x}\right)$ en el semiplano $x>0$. Obsérvese que hemos calculado las derivadas de la inversa sin necesidad de conocer su expresión explícita.
+:::
+
+---
+
+:::{#exm-funcion-inversa-demanda}
+En el sistema de demanda del @exm-jacobiana-demanda, el jacobiano es $\det(J\mathbf{Q}) = (-3)(-4) - 1\cdot 2 = 10\neq 0$, de manera que los precios pueden expresarse como funciones de las cantidades demandadas, lo que en Economía se conoce como _sistema de demanda inversa_. Su matriz jacobiana es
+
+$$
+\begin{pmatrix}
+\dfrac{\partial p_1}{\partial q_1} & \dfrac{\partial p_1}{\partial q_2} \\
+\dfrac{\partial p_2}{\partial q_1} & \dfrac{\partial p_2}{\partial q_2}
+\end{pmatrix}
+=
+\begin{pmatrix}
+-3 & 1 \\
+2 & -4
+\end{pmatrix}^{-1}
+= \frac{1}{10}
+\begin{pmatrix}
+-4 & -1 \\
+-2 & -3
+\end{pmatrix},
+$$
+
+lo que indica, por ejemplo, que para vender una unidad más del primer bien, manteniendo la cantidad vendida del segundo, hay que reducir su precio en $0.4$ unidades monetarias y el precio del segundo bien en $0.2$.
+:::
+
+## Teorema de la función implícita
+
+Consideremos un campo vectorial $\mathbf{F}:\mathbb{R}^{n+m}\to\mathbb{R}^m$ cuyas variables separaremos en dos grupos, $\mathbf{x}=(x_1,\ldots,x_n)$ e $\mathbf{y}=(y_1,\ldots,y_m)$, y denotemos
+
+$$
+\frac{\partial\mathbf{F}}{\partial\mathbf{x}} =
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial x_1} & \cdots & \dfrac{\partial F_1}{\partial x_n} \\
+\vdots & \ddots & \vdots \\
+\dfrac{\partial F_m}{\partial x_1} & \cdots & \dfrac{\partial F_m}{\partial x_n}
+\end{pmatrix},
+\qquad
+\frac{\partial\mathbf{F}}{\partial\mathbf{y}} =
+\begin{pmatrix}
+\dfrac{\partial F_1}{\partial y_1} & \cdots & \dfrac{\partial F_1}{\partial y_m} \\
+\vdots & \ddots & \vdots \\
+\dfrac{\partial F_m}{\partial y_1} & \cdots & \dfrac{\partial F_m}{\partial y_m}
+\end{pmatrix}
+$$
+
+a las submatrices de la matriz jacobiana correspondientes a cada grupo de variables.
+
+##
+
+:::{#thm-funcion-implicita-campos-vectoriales}
+## Teorema de la función implícita
+Sea $\mathbf{F}:U\subseteq\mathbb{R}^{n+m}\to\mathbb{R}^m$ un campo vectorial de clase $C^1$ en un abierto $U$ y $(\mathbf{a},\mathbf{b})\in U$ tal que
+
+a.  $\mathbf{F}(\mathbf{a},\mathbf{b})=\mathbf{0}$.
+a.  $\det\left(\dfrac{\partial\mathbf{F}}{\partial\mathbf{y}}(\mathbf{a},\mathbf{b})\right)\neq 0$.
+
+Entonces existen un abierto $V\subseteq\mathbb{R}^n$ que contiene a $\mathbf{a}$ y una única función $\mathbf{g}:V\to\mathbb{R}^m$ de clase $C^1$ tal que $\mathbf{g}(\mathbf{a})=\mathbf{b}$ y $\mathbf{F}(\mathbf{x},\mathbf{g}(\mathbf{x}))=\mathbf{0}$ para todo $\mathbf{x}\in V$. Además,
+
+$$
+J\mathbf{g}(\mathbf{x}) = -\left(\frac{\partial\mathbf{F}}{\partial\mathbf{y}}(\mathbf{x},\mathbf{g}(\mathbf{x}))\right)^{-1}\frac{\partial\mathbf{F}}{\partial\mathbf{x}}(\mathbf{x},\mathbf{g}(\mathbf{x})).
+$$
+:::
+
+:::{.callout-note}
+Para $m=1$ este teorema se reduce al teorema de la función implícita para funciones de varias variables.
+:::
+
+---
+
+:::{#exm-funcion-implicita-sistema}
+La intersección de la esfera $x^2+y^2+z^2=6$ y el plano $x+y+z=4$ es una circunferencia que pasa por el punto $(1,1,2)$. Veamos si, cerca de este punto, podemos describir esta curva expresando $y$ y $z$ como funciones de $x$. Para ello tomamos el campo
+
+$$
+\mathbf{F}(x,y,z) = (x^2+y^2+z^2-6, x+y+z-4),
+$$
+
+que se anula en $(1,1,2)$. Las submatrices de su matriz jacobiana son
+
+$$
+\frac{\partial\mathbf{F}}{\partial x} =
+\begin{pmatrix}
+2x \\ 1
+\end{pmatrix},
+\qquad
+\frac{\partial\mathbf{F}}{\partial(y,z)} =
+\begin{pmatrix}
+2y & 2z \\
+1 & 1
+\end{pmatrix},
+$$
+
+y en el punto $(1,1,2)$, $\det\left(\frac{\partial\mathbf{F}}{\partial(y,z)}(1,1,2)\right) = \begin{vmatrix} 2 & 4\\ 1 & 1\end{vmatrix} = -2 \neq 0$.
+:::
+
+---
+
+Por tanto, el sistema define implícitamente $y=g_1(x)$ y $z=g_2(x)$ en un entorno de $x=1$, y sus derivadas en $x=1$ son
+
+$$
+\begin{pmatrix}
+g_1'(1) \\ g_2'(1)
+\end{pmatrix}
+= -
+\begin{pmatrix}
+2 & 4 \\
+1 & 1
+\end{pmatrix}^{-1}
+\begin{pmatrix}
+2 \\ 1
+\end{pmatrix}
+= -\frac{1}{-2}
+\begin{pmatrix}
+1 & -4 \\
+-1 & 2
+\end{pmatrix}
+\begin{pmatrix}
+2 \\ 1
+\end{pmatrix}
+=
+\begin{pmatrix}
+-1 \\ 0
+\end{pmatrix}.
+$$
+
+Así pues, el vector tangente a la circunferencia en el punto $(1,1,2)$ es $(1, g_1'(1), g_2'(1)) = (1,-1,0)$.
+
+:::{.callout-tip}
+En Economía, el teorema de la función implícita es la base de la _estática comparativa_: cuando el equilibrio de un modelo viene dado por un sistema de ecuaciones $\mathbf{F}(\mathbf{x},\mathbf{y})=\mathbf{0}$, donde $\mathbf{y}$ son las variables endógenas y $\mathbf{x}$ los parámetros exógenos, la fórmula de $J\mathbf{g}$ permite saber cómo cambia el equilibrio ante pequeñas variaciones de los parámetros, sin necesidad de resolver el sistema.
+:::
+
+## Divergencia
+
+Para definir la divergencia y el rotacional de un campo vectorial resulta cómodo utilizar el _operador nabla_
+
+$$
+\nabla = \left(\frac{\partial}{\partial x_1}, \ldots, \frac{\partial}{\partial x_n}\right),
+$$
+
+que en $\mathbb{R}^3$ es $\nabla = \frac{\partial}{\partial x}\mathbf{i} + \frac{\partial}{\partial y}\mathbf{j} + \frac{\partial}{\partial z}\mathbf{k}$.
+
+Con esta notación, el gradiente de un campo escalar $f$ es el "producto" de $\nabla$ por el escalar $f$.
+
+---
+
+:::{#def-divergencia}
+## Divergencia
+Dado un campo vectorial $\mathbf{F}=(F_1,\ldots,F_n):\mathbb{R}^n\to\mathbb{R}^n$ con derivadas parciales, se llama _divergencia_ de $\mathbf{F}$ al campo escalar
+
+$$
+\operatorname{div}\mathbf{F} = \nabla\cdot\mathbf{F} = \frac{\partial F_1}{\partial x_1} + \cdots + \frac{\partial F_n}{\partial x_n}.
+$$
+
+En particular, para un campo $\mathbf{F}=(P,Q,R)$ en $\mathbb{R}^3$,
+
+$$
+\operatorname{div}\mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.
+$$
+:::
+
+:::{.callout-note}
+La divergencia es la traza de la matriz jacobiana.
+:::
+
+---
+
+Si $\mathbf{F}$ es el campo de velocidades de un fluido, la divergencia en un punto mide la tasa neta de fluido que sale por unidad de volumen de un pequeño entorno de ese punto. Así,
+
+- si $\operatorname{div}\mathbf{F}(\mathbf{a})>0$ sale más fluido del que entra y se dice que $\mathbf{a}$ es una _fuente_;
+- si $\operatorname{div}\mathbf{F}(\mathbf{a})<0$ entra más fluido del que sale y se dice que $\mathbf{a}$ es un _sumidero_;
+- si $\operatorname{div}\mathbf{F}=0$ en todos los puntos, el fluido no se comprime ni se expande, y se dice que el campo es _incompresible_ o _solenoidal_.
+
+---
+
+:::{#exm-divergencia}
+Calculemos la divergencia de algunos campos.
+
+- Para el campo radial $\mathbf{F}(x,y,z)=(x,y,z)$, $\operatorname{div}\mathbf{F} = 1+1+1 = 3 > 0$, por lo que todos los puntos son fuentes.
+
+- Para el campo de velocidades del fluido en rotación $\mathbf{v}(x,y,z) = (-\omega y, \omega x, 0)$, $\operatorname{div}\mathbf{v} = 0 + 0 + 0 = 0$, por lo que es incompresible: el fluido gira pero no se acumula en ningún punto.
+
+- Para el campo $\mathbf{F}(x,y,z) = (x^2y, xyz, -yz^2)$, $\operatorname{div}\mathbf{F} = 2xy + xz - 2yz$.
+:::
+
+---
+
+- Para el campo gravitatorio $\mathbf{F}(x,y,z) = -k\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}$ con $k=GMm$, si llamamos $\rho=\sqrt{x^2+y^2+z^2}$, se tiene
+
+  $$
+  \frac{\partial}{\partial x}\left(\frac{x}{\rho^3}\right) = \frac{1}{\rho^3} - \frac{3x^2}{\rho^5},
+  $$
+
+  y análogamente para $y$ y $z$, de modo que
+
+  $$
+  \operatorname{div}\mathbf{F} = -k\left(\frac{3}{\rho^3} - \frac{3(x^2+y^2+z^2)}{\rho^5}\right) = -k\left(\frac{3}{\rho^3} - \frac{3}{\rho^3}\right) = 0
+  $$
+
+  en todos los puntos salvo el origen, donde el campo no está definido.
+
+## Rotacional
+
+:::{#def-rotacional}
+## Rotacional
+Dado un campo vectorial $\mathbf{F}=(P,Q,R):\mathbb{R}^3\to\mathbb{R}^3$ con derivadas parciales, se llama _rotacional_ de $\mathbf{F}$ al campo vectorial
+
+\begin{align*}
+\operatorname{rot}\mathbf{F} = \nabla\times\mathbf{F} &=
+\begin{vmatrix}
+\mathbf{i} & \mathbf{j} & \mathbf{k} \\
+\dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\
+P & Q & R
+\end{vmatrix} \\
+&=
+\left(\frac{\partial R}{\partial y} - \frac{\partial Q}{\partial z}, \frac{\partial P}{\partial z} - \frac{\partial R}{\partial x}, \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right).
+\end{align*}
+
+Para un campo en el plano $\mathbf{F}=(P,Q):\mathbb{R}^2\to\mathbb{R}^2$, se considera el campo en el espacio $(P,Q,0)$ con $P$ y $Q$ independientes de $z$, cuyo rotacional es $\left(0,0,\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)$, y al escalar $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ se le llama _rotacional escalar_ de $\mathbf{F}$.
+
+Si $\operatorname{rot}\mathbf{F}=\mathbf{0}$ en todos los puntos, se dice que el campo es _irrotacional_.
+:::
+
+---
+
+:::{.callout-warning}
+El determinante de la definición anterior es solo una regla nemotécnica, análoga a la del producto vectorial, ya que la segunda fila no contiene números sino operadores de derivación.
+:::
+
+Si $\mathbf{F}$ es el campo de velocidades de un fluido, el rotacional mide la tendencia del fluido a girar alrededor de cada punto. Si colocamos en el fluido una pequeña rueda de paletas, su eje tenderá a alinearse con la dirección de $\operatorname{rot}\mathbf{F}$, la rueda girará en sentido antihorario visto desde la punta de ese vector, y su velocidad angular será proporcional a $|\operatorname{rot}\mathbf{F}|$.
+
+---
+
+:::{#exm-rotacional}
+Calculemos el rotacional de algunos campos.
+
+- Para el fluido que gira como un sólido rígido alrededor del eje $Z$, $\mathbf{v}(x,y,z) = (-\omega y, \omega x, 0)$,
+
+  $$
+  \operatorname{rot}\mathbf{v} =
+  \begin{vmatrix}
+  \mathbf{i} & \mathbf{j} & \mathbf{k} \\
+  \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\
+  -\omega y & \omega x & 0
+  \end{vmatrix}
+  = (0-0, 0-0, \omega-(-\omega)) = (0,0,2\omega).
+  $$
+
+  El rotacional apunta en la dirección del eje de giro y su módulo es el doble de la velocidad angular.
+
+- Para el campo radial $\mathbf{F}(x,y,z) = (x,y,z)$, $\operatorname{rot}\mathbf{F} = (0-0,0-0,0-0)=(0,0,0)$, de modo que es irrotacional.
+:::
+
+---
+
+- Para el campo $\mathbf{F}(x,y,z) = (xy, yz, xz)$,
+
+  $$
+  \operatorname{rot}\mathbf{F} = \left(\frac{\partial (xz)}{\partial y} - \frac{\partial (yz)}{\partial z}, \frac{\partial (xy)}{\partial z} - \frac{\partial (xz)}{\partial x}, \frac{\partial (yz)}{\partial x} - \frac{\partial (xy)}{\partial y}\right) = (-y, -z, -x).
+  $$
+
+- Para el campo de un fluido que se desplaza en capas paralelas a distinta velocidad $\mathbf{F}(x,y,z) = (y,0,0)$, se tiene $\operatorname{rot}\mathbf{F} = (0,0,-1)$. Aunque las líneas de flujo son rectas, el campo no es irrotacional, ya que una rueda de paletas colocada en el fluido giraría en sentido horario, al ser empujada con más fuerza por la parte superior que por la inferior.
+
+## Laplaciano
+
+:::{#def-laplaciano}
+## Laplaciano
+Dado un campo escalar $f:\mathbb{R}^n\to\mathbb{R}$ con derivadas parciales de segundo orden, se llama _laplaciano_ de $f$ al campo escalar
+
+$$
+\Delta f = \nabla^2 f = \operatorname{div}(\nabla f) = \frac{\partial^2 f}{\partial x_1^2} + \cdots + \frac{\partial^2 f}{\partial x_n^2}.
+$$
+
+Las funciones que cumplen $\Delta f=0$ se llaman _funciones armónicas_.
+:::
+
+El laplaciano aparece en las ecuaciones fundamentales de la Física Matemática, como la [ecuación del calor](https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_del_calor) $\frac{\partial u}{\partial t} = k\Delta u$, la [ecuación de ondas](https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_de_onda) $\frac{\partial^2 u}{\partial t^2} = c^2\Delta u$ o la [ecuación de Laplace](https://es.wikipedia.org/wiki/Ecuaci%C3%B3n_de_Laplace) $\Delta u = 0$.
+
+---
+
+:::{#exm-laplaciano}
+La función $f(x,y)=x^2-y^2$ es armónica, ya que $\Delta f = 2 - 2 = 0$.
+
+La función $f(x,y,z)=\frac{1}{\sqrt{x^2+y^2+z^2}}$ también es armónica en $\mathbb{R}^3\setminus\{(0,0,0)\}$, ya que su gradiente es $\nabla f = -\frac{(x,y,z)}{(x^2+y^2+z^2)^{3/2}}$, cuya divergencia es nula como vimos en el @exm-divergencia.
+:::
+
+### Identidades del cálculo vectorial
+
+:::{#thm-identidades-calculo-vectorial}
+Si $f:\mathbb{R}^3\to\mathbb{R}$ es un campo escalar y $\mathbf{F}:\mathbb{R}^3\to\mathbb{R}^3$ un campo vectorial, ambos de clase $C^2$, se cumple
+
+a.  $\operatorname{rot}(\nabla f) = \mathbf{0}$, es decir, los campos gradiente son irrotacionales.
+a.  $\operatorname{div}(\operatorname{rot}\mathbf{F}) = 0$, es decir, los campos rotacionales son incompresibles.
+:::
+
+## Campos conservativos
+
+:::{#def-campo-conservativo}
+## Campo conservativo y función potencial
+Se dice que un campo vectorial $\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^n$, definido en un abierto $D$, es _conservativo_ si existe un campo escalar diferenciable $f:D\to\mathbb{R}$ tal que
+
+$$
+\mathbf{F} = \nabla f
+$$
+
+en todo $D$. En tal caso, se dice que $f$ es una _función potencial_ de $\mathbf{F}$.
+:::
+
+:::{.callout-note}
+Si $f$ es una función potencial de $\mathbf{F}$, también lo es $f+C$ para cualquier constante $C$, y si $D$ es conexo, todas las funciones potenciales de $\mathbf{F}$ son de esta forma. En Física se suele trabajar con la _energía potencial_ $U=-f$, de manera que $\mathbf{F}=-\nabla U$ y la fuerza apunta en la dirección en la que la energía potencial decrece más rápidamente.
+:::
+
+---
+
+:::{#exm-campo-gravitatorio-conservativo}
+El campo gravitatorio $\mathbf{F}(x,y,z) = -\frac{GMm}{(x^2+y^2+z^2)^{3/2}}(x,y,z)$ es conservativo en $\mathbb{R}^3\setminus\{(0,0,0)\}$, ya que la función $f(x,y,z) = \frac{GMm}{\sqrt{x^2+y^2+z^2}}$ cumple
+
+$$
+\frac{\partial f}{\partial x} = GMm\left(-\frac{1}{2}\right)(x^2+y^2+z^2)^{-3/2}2x = -\frac{GMmx}{(x^2+y^2+z^2)^{3/2}},
+$$
+
+y análogamente para $y$ y $z$, de modo que $\nabla f = \mathbf{F}$. La energía potencial gravitatoria es $U = -f = -\frac{GMm}{|\mathbf{r}|}$.
+:::
+
+##
+
+Como el gradiente de un campo escalar de clase $C^2$ es irrotacional (@thm-identidades-calculo-vectorial), se tiene la siguiente condición necesaria para que un campo sea conservativo.
+
+:::{#thm-condicion-necesaria-campo-conservativo}
+## Condición necesaria de campo conservativo
+Si $\mathbf{F}$ es un campo vectorial de clase $C^1$ y conservativo en un abierto $D$, entonces es irrotacional en $D$, es decir,
+
+- en el plano, si $\mathbf{F}=(P,Q)$, entonces $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$;
+- en el espacio, si $\mathbf{F}=(P,Q,R)$, entonces $\operatorname{rot}\mathbf{F}=\mathbf{0}$, es decir,
+
+  $$
+  \frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x},\quad \frac{\partial P}{\partial z} = \frac{\partial R}{\partial x},\quad \frac{\partial Q}{\partial z} = \frac{\partial R}{\partial y}.
+  $$
+:::
+
+---
+
+Esta condición permite descartar rápidamente que un campo sea conservativo. Por ejemplo, el campo $\mathbf{F}(x,y)=(y, x^2)$ no es conservativo en ningún abierto del plano, ya que $\frac{\partial P}{\partial y}=1$ y $\frac{\partial Q}{\partial x}=2x$ solo coinciden en la recta $x=1/2$, que no contiene ningún abierto.
+
+:::{.callout-warning}
+La condición no es suficiente en general: depende de la forma del dominio. El recíproco es cierto cuando el dominio no tiene "agujeros".
+:::
+
+##
+
+:::{#def-conjunto-estrellado}
+## Conjunto estrellado
+Se dice que un conjunto $D\subseteq\mathbb{R}^n$ es _estrellado_ si existe un punto $\mathbf{p}\in D$ tal que para cualquier otro punto $\mathbf{x}\in D$ el segmento que une $\mathbf{p}$ y $\mathbf{x}$ está contenido en $D$.
+:::
+
+Todo conjunto convexo, como $\mathbb{R}^n$, un disco, una bola o un rectángulo, es estrellado. Sin embargo, el plano sin el origen $\mathbb{R}^2\setminus\{(0,0)\}$ no lo es.
+
+:::{#thm-condicion-suficiente-campo-conservativo}
+## Condición suficiente de campo conservativo
+Si $\mathbf{F}$ es un campo vectorial de clase $C^1$ e irrotacional en un abierto estrellado $D$ de $\mathbb{R}^2$ o $\mathbb{R}^3$, entonces $\mathbf{F}$ es conservativo en $D$.
+:::
+
+---
+
+:::{#exm-campo-irrotacional-no-conservativo}
+El campo
+
+$$
+\mathbf{F}(x,y) = \left(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\right)
+$$
+
+está definido en $\mathbb{R}^2\setminus\{(0,0)\}$ y es irrotacional, ya que
+
+$$
+\frac{\partial P}{\partial y} = \frac{-(x^2+y^2)+2y^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2},
+\qquad
+\frac{\partial Q}{\partial x} = \frac{(x^2+y^2)-2x^2}{(x^2+y^2)^2} = \frac{y^2-x^2}{(x^2+y^2)^2}.
+$$
+
+Sin embargo, como veremos en el @exm-integral-linea-campo-irrotacional, no es conservativo en $\mathbb{R}^2\setminus\{(0,0)\}$, ya que este dominio tiene un agujero en el origen. Sí es conservativo, por ejemplo, en el semiplano $x>0$, que es convexo, donde una función potencial es $f(x,y)=\operatorname{arctg}\left(\frac{y}{x}\right)$.
+:::
+
+## Cálculo de funciones potenciales
+
+Para calcular una función potencial de un campo conservativo $\mathbf{F}$ se integran sucesivamente sus componentes.
+
+:::{#exm-calculo-funcion-potencial}
+Consideremos el campo $\mathbf{F}(x,y)=(2xy+3, x^2+2y)$. Como $\frac{\partial P}{\partial y} = 2x = \frac{\partial Q}{\partial x}$ y $\mathbb{R}^2$ es estrellado, el campo es conservativo. Buscamos una función $f$ tal que
+
+$$
+\frac{\partial f}{\partial x} = 2xy+3, \qquad \frac{\partial f}{\partial y} = x^2+2y.
+$$
+
+Integrando la primera ecuación respecto de $x$ se tiene $f(x,y) = x^2y+3x+g(y)$, donde la "constante" de integración $g(y)$ puede depender de $y$. Derivando esta expresión respecto de $y$ e igualando con la segunda ecuación se tiene
+
+$$
+x^2+g'(y) = x^2+2y \Rightarrow g'(y) = 2y \Rightarrow g(y) = y^2+C.
+$$
+
+Por tanto, las funciones potenciales de $\mathbf{F}$ son $f(x,y) = x^2y+3x+y^2+C$.
+:::
+
+---
+
+En el espacio se procede de manera análoga. Por ejemplo, el campo $\mathbf{F}(x,y,z) = (yz, xz+2y, xy+3z^2)$ es irrotacional en $\mathbb{R}^3$, ya que
+
+$$
+\operatorname{rot}\mathbf{F} = (x-x, y-y, z-z) = (0,0,0).
+$$
+
+Integrando la primera componente respecto de $x$ se tiene $f(x,y,z)=xyz+g(y,z)$.
+
+Derivando respecto de $y$ e igualando con la segunda componente, $xz+\frac{\partial g}{\partial y} = xz+2y$, de donde $g(y,z) = y^2+h(z)$.
+
+Finalmente, derivando $f(x,y,z)=xyz+y^2+h(z)$ respecto de $z$ e igualando con la tercera componente, $xy+h'(z) = xy+3z^2$, de donde $h(z)=z^3+C$.
+
+Por tanto, $f(x,y,z) = xyz+y^2+z^3+C$.
+
+## Integrales de línea de campos vectoriales
+
+Si una fuerza constante $\mathbf{F}$ desplaza un objeto a lo largo de un segmento dado por el vector $\mathbf{d}$, el trabajo realizado es $W=\mathbf{F}\cdot\mathbf{d}$.
+
+Si la fuerza varía de un punto a otro y la trayectoria es una curva $C$ dada por una función vectorial suave $\mathbf{r}(t)$, $t\in[a,b]$, podemos tomar una partición $\{t_0=a, t_1, \ldots, t_n=b\}$ y aproximar el trabajo sobre cada tramo por $\mathbf{F}(\mathbf{r}(t_i))\cdot\Delta\mathbf{r}_i$, con $\Delta\mathbf{r}_i = \mathbf{r}(t_i)-\mathbf{r}(t_{i-1}) \approx \mathbf{r}'(t_i)\Delta t_i$.
+
+Sumando estas aproximaciones y tomando el límite cuando la partición se hace cada vez más fina, se llega a la siguiente definición.
+
+##
+
+:::{#def-integral-linea-campo-vectorial}
+## Integral de línea de un campo vectorial
+Dado un campo vectorial continuo $\mathbf{F}:D\subseteq\mathbb{R}^n\to\mathbb{R}^n$ y una curva suave $C$ contenida en $D$ y parametrizada por una función vectorial $\mathbf{r}(t)$, $t\in[a,b]$, la _integral de línea_ de $\mathbf{F}$ a lo largo de $C$ es
+
+$$
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\mathbf{r}'(t)\,dt.
+$$
+
+Si la curva $C$ es cerrada, es decir, $\mathbf{r}(a)=\mathbf{r}(b)$, la integral de línea se suele denotar $\oint_C \mathbf{F}\cdot d\mathbf{r}$ y se llama _circulación_ de $\mathbf{F}$ a lo largo de $C$.
+:::
+
+---
+
+Si $\mathbf{T}(t) = \frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}$ es el vector tangente unitario y recordamos que $ds=|\mathbf{r}'(t)|\,dt$, se tiene
+
+$$
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_a^b \mathbf{F}(\mathbf{r}(t))\cdot\frac{\mathbf{r}'(t)}{|\mathbf{r}'(t)|}|\mathbf{r}'(t)|\,dt = \int_C \mathbf{F}\cdot\mathbf{T}\,ds,
+$$
+
+es decir, la integral de línea de un campo vectorial es la integral de curva del campo escalar $\mathbf{F}\cdot\mathbf{T}$, que es la componente tangencial de $\mathbf{F}$ a lo largo de la curva.
+
+Cuando $\mathbf{F}=(P,Q,R)$ y $\mathbf{r}(t) = (x(t),y(t),z(t))$, como $d\mathbf{r} = (dx, dy, dz) = (x'(t), y'(t), z'(t))\,dt$, también se usa la notación
+
+$$
+\int_C \mathbf{F}\cdot d\mathbf{r} = \int_C P\,dx + Q\,dy + R\,dz = \int_a^b \left(P(\mathbf{r}(t))x'(t) + Q(\mathbf{r}(t))y'(t) + R(\mathbf{r}(t))z'(t)\right)\,dt.
+$$
+
+---
+
+La integral de línea no depende de la parametrización de la curva siempre que se recorra en el mismo sentido. Sin embargo, si se recorre la curva en sentido contrario, la integral cambia de signo. Si denotamos por $-C$ la curva $C$ recorrida en sentido contrario, se tiene
+
+$$
+\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}.
+$$
+
+Además, si la curva $C$ es _suave a trozos_, es decir, es la unión de curvas suaves $C_1,\ldots,C_k$ donde el punto final de cada una coincide con el inicial de la siguiente, entonces la integral de línea a lo largo de $C$ es la suma de las integrales de línea a lo largo de $C_1,\ldots,C_k$.
+
+---
+
+:::{#exm-integral-linea-campo-vectorial}
+Calculemos el trabajo realizado por el campo de fuerzas $\mathbf{F}(x,y)=(y, x^2)$ sobre una partícula que se desplaza desde el punto $A=(0,0)$ hasta el punto $B=(1,1)$ por dos caminos distintos.
+
+![Dos caminos entre $A$ y $B$ en el campo $\mathbf{F}(x,y)=(y,x^2)$.](img/campos-vectoriales/caminos-integral-linea.svg){width=350}
+:::
+
+---
+
+- A lo largo de la parábola $C_1$ dada por $\mathbf{r}(t)=(t,t^2)$, $t\in[0,1]$, se tiene $\mathbf{r}'(t) = (1,2t)$ y $\mathbf{F}(\mathbf{r}(t)) = (t^2, t^2)$, de modo que
+
+  $$
+  \int_{C_1}\mathbf{F}\cdot d\mathbf{r} = \int_0^1 (t^2,t^2)\cdot(1,2t)\,dt = \int_0^1 (t^2+2t^3)\,dt = \left[\frac{t^3}{3}+\frac{t^4}{2}\right]_0^1 = \frac{5}{6}.
+  $$
+
+- A lo largo de la poligonal $C_2$ que va de $(0,0)$ a $(1,0)$ y de $(1,0)$ a $(1,1)$, podemos parametrizar el primer tramo mediante $\mathbf{r}_1(t)=(t,0)$, $t\in[0,1]$, y el segundo mediante $\mathbf{r}_2(t)=(1,t)$, $t\in[0,1]$, de modo que
+
+  $$
+  \int_{C_2}\mathbf{F}\cdot d\mathbf{r} = \int_0^1 (0,t^2)\cdot(1,0)\,dt + \int_0^1 (t,1)\cdot(0,1)\,dt = \int_0^1 0\,dt + \int_0^1 1\,dt = 1.
+  $$
+
+Así pues, el trabajo realizado depende del camino seguido para ir de $A$ a $B$.
+
+## Teorema fundamental de las integrales de línea
+
+:::{#thm-fundamental-integrales-linea}
+## Teorema fundamental de las integrales de línea
+Sea $C$ una curva suave a trozos parametrizada por $\mathbf{r}(t)$, $t\in[a,b]$, y $f$ un campo escalar diferenciable cuyo gradiente $\nabla f$ es continuo sobre $C$. Entonces
+
+$$
+\int_C \nabla f\cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a)).
+$$
+:::
+
+:::{.callout-note}
+Este teorema generaliza el teorema fundamental del cálculo y muestra que para los campos conservativos la integral de línea solo depende de los extremos de la curva.
+:::
+
+---
+
+:::{#exm-teorema-fundamental-integrales-linea}
+Para calcular la integral de línea del campo $\mathbf{F}(x,y)=(2xy+3, x^2+2y)$ a lo largo de cualquier curva que una los puntos $(0,0)$ y $(1,2)$, como vimos en el @exm-calculo-funcion-potencial, $\mathbf{F}=\nabla f$ con $f(x,y)=x^2y+3x+y^2$, de modo que
+
+$$
+\int_C\mathbf{F}\cdot d\mathbf{r} = f(1,2) - f(0,0) = (2+3+4) - 0 = 9.
+$$
+
+Podemos comprobarlo, por ejemplo, a lo largo del segmento $\mathbf{r}(t)=(t,2t)$, $t\in[0,1]$:
+
+\begin{align*}
+\int_C\mathbf{F}\cdot d\mathbf{r} 
+&= \int_0^1 (4t^2+3, t^2+4t)\cdot(1,2)\,dt\\ 
+&= \int_0^1 (6t^2+8t+3)\,dt = 2+4+3 = 9.
+\end{align*}
+:::
+
+##
+
+:::{#thm-caracterizacion-campos-conservativos}
+## Caracterización de los campos conservativos
+Si $\mathbf{F}$ es un campo vectorial continuo en un abierto conexo $D$, las siguientes afirmaciones son equivalentes:
+
+a.  $\mathbf{F}$ es conservativo en $D$.
+a.  La integral de línea de $\mathbf{F}$ es _independiente del camino_ en $D$, es decir, $\int_{C_1}\mathbf{F}\cdot d\mathbf{r} = \int_{C_2}\mathbf{F}\cdot d\mathbf{r}$ para cualquier par de curvas suaves a trozos $C_1$ y $C_2$ contenidas en $D$ con los mismos puntos inicial y final.
+a.  $\oint_C\mathbf{F}\cdot d\mathbf{r} = 0$ para cualquier curva cerrada suave a trozos $C$ contenida en $D$.
+:::
+
+---
+
+:::{#exm-integral-linea-campo-irrotacional}
+Volviendo al campo irrotacional del @exm-campo-irrotacional-no-conservativo, $\mathbf{F}(x,y) = \left(\frac{-y}{x^2+y^2}, \frac{x}{x^2+y^2}\right)$, su circulación a lo largo de la circunferencia unidad $\mathbf{r}(t)=(\cos(t),\operatorname{sen}(t))$, $t\in[0,2\pi]$, es
+
+\begin{align*}
+\oint_C\mathbf{F}\cdot d\mathbf{r} 
+&= \int_0^{2\pi} (-\operatorname{sen}(t), \cos(t))\cdot(-\operatorname{sen}(t), \cos(t))\,dt \\
+&= \int_0^{2\pi} 1\,dt = 2\pi \neq 0,
+\end{align*}
+
+por lo que, según el teorema anterior, $\mathbf{F}$ no es conservativo en $\mathbb{R}^2\setminus\{(0,0)\}$.
+:::
+
+### Conservación de la energía
+
+Supongamos que una partícula de masa $m$ se mueve a lo largo de una curva $C$ dada por $\mathbf{r}(t)$, $t\in[a,b]$, bajo la acción de un campo de fuerzas $\mathbf{F}$. Por la segunda ley de Newton, $\mathbf{F}(\mathbf{r}(t)) = m\mathbf{r}''(t)$, de modo que el trabajo realizado por el campo es
+
+\begin{align*}
+W 
+&= \int_a^b m\mathbf{r}''(t)\cdot\mathbf{r}'(t)\,dt 
+= \int_a^b \frac{d}{dt}\left(\frac{1}{2}m|\mathbf{r}'(t)|^2\right)\,dt \\
+&= \frac{1}{2}m|\mathbf{v}(b)|^2 - \frac{1}{2}m|\mathbf{v}(a)|^2,
+\end{align*}
+
+es decir, el trabajo es igual a la variación de la energía cinética $K=\frac{1}{2}m|\mathbf{v}|^2$.
+
+---
+
+Si además el campo es conservativo, $\mathbf{F}=-\nabla U$, por el @thm-fundamental-integrales-linea el trabajo es también $W = U(\mathbf{r}(a)) - U(\mathbf{r}(b))$. Igualando ambas expresiones se tiene
+
+$$
+K(b) + U(\mathbf{r}(b)) = K(a) + U(\mathbf{r}(a)),
+$$
+
+es decir, la suma de la energía cinética y la energía potencial se mantiene constante a lo largo del movimiento. Este es el [principio de conservación de la energía mecánica](https://es.wikipedia.org/wiki/Conservaci%C3%B3n_de_la_energ%C3%ADa).
+
+---
+
+:::{#exm-velocidad-escape}
+Calculemos la velocidad mínima con la que hay que lanzar un objeto desde la superficie de la Tierra para que escape de su atracción gravitatoria, conocida como _velocidad de escape_.
+
+Si $M$ y $R$ son la masa y el radio de la Tierra, la energía potencial del objeto a distancia $\rho$ del centro de la Tierra es $U(\rho)=-\frac{GMm}{\rho}$ (@exm-campo-gravitatorio-conservativo), que tiende a $0$ cuando $\rho\to\infty$. Para que el objeto llegue infinitamente lejos con velocidad nula o positiva, su energía total debe ser no negativa, es decir,
+
+$$
+\frac{1}{2}mv^2 - \frac{GMm}{R} \geq 0 \Leftrightarrow v\geq \sqrt{\frac{2GM}{R}}.
+$$
+
+Con $G=6.674\cdot 10^{-11}$ N m²/kg², $M=5.972\cdot 10^{24}$ kg y $R=6.371\cdot 10^6$ m, se obtiene una velocidad de escape de aproximadamente $11.2$ km/s. Obsérvese que el resultado no depende de la masa del objeto ni de la dirección en la que se lance.
+:::
+
+## Teorema de Green
+
+Una curva cerrada se dice que es _simple_ si no se corta a sí misma, salvo en los puntos inicial y final.
+
+Si $C$ es una curva cerrada simple que encierra una región $R$ del plano, se dice que $C$ está _orientada positivamente_ si se recorre en sentido antihorario, es decir, de manera que la región $R$ queda siempre a la izquierda.
+
+:::{#thm-green}
+## Teorema de Green
+Sea $C$ una curva cerrada simple, suave a trozos y orientada positivamente en el plano, y sea $R$ la región encerrada por $C$. Si $P$ y $Q$ son funciones de clase $C^1$ en un abierto que contiene a $R$ y a $C$, entonces
+
+$$
+\oint_C P\,dx + Q\,dy = \int_R \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA.
+$$
+:::
+
+---
+
+:::{#exm-teorema-green}
+Calculemos la circulación del campo $\mathbf{F}(x,y) = (-y^2, xy)$ a lo largo de la frontera del cuadrado $[0,1]\times[0,1]$ recorrida en sentido antihorario. Como $\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = y - (-2y) = 3y$, aplicando el teorema de Green se tiene
+
+$$
+\oint_C -y^2\,dx + xy\,dy = \int_0^1\int_0^1 3y\,dy\,dx = \int_0^1 \frac{3}{2}\,dx = \frac{3}{2}.
+$$
+
+Si calculásemos la integral de línea directamente, tendríamos que parametrizar los cuatro lados del cuadrado y sumar cuatro integrales: el lado inferior aporta $0$, el lado derecho $\int_0^1 t\,dt=\frac{1}{2}$, el lado superior $\int_0^1 1\,dt = 1$ y el lado izquierdo $0$, lo que da el mismo resultado.
+:::
+
+##
+
+Si tomamos un campo cuyo rotacional escalar sea $1$, el teorema de Green nos permite calcular áreas mediante integrales de línea.
+
+:::{#cor-area-green}
+Si $R$ es una región del plano encerrada por una curva $C$ en las condiciones del teorema de Green, entonces su área es
+
+$$
+A(R) = \oint_C x\,dy = -\oint_C y\,dx = \frac{1}{2}\oint_C x\,dy - y\,dx.
+$$
+:::
+
+:::{#exm-area-elipse}
+La elipse de semiejes $a$ y $b$ puede parametrizarse mediante $\mathbf{r}(t) = (a\cos(t), b\operatorname{sen}(t))$, $t\in[0,2\pi]$, de manera que su área es
+
+\begin{align*}
+A 
+&= \frac{1}{2}\int_0^{2\pi} \left(a\cos(t)b\cos(t) - b\operatorname{sen}(t)(-a\operatorname{sen}(t))\right)\,dt \\ &
+= \frac{1}{2}\int_0^{2\pi} ab\,dt = \pi ab.
+\end{align*}
+:::
+
+---
+
+:::{.callout-note}
+Este principio es el que utilizan los [planímetros](https://es.wikipedia.org/wiki/Plan%C3%ADmetro), instrumentos mecánicos que permiten medir el área de una figura plana, por ejemplo en un mapa, recorriendo únicamente su contorno.
+:::
+
+El teorema de Green dice que la circulación de un campo a lo largo de la frontera de una región es igual a la integral del rotacional escalar sobre la región.
+
+En particular, si $\mathbf{F}$ es irrotacional en una región sin agujeros, la circulación a lo largo de cualquier curva cerrada en ella es nula, lo que, por el @thm-caracterizacion-campos-conservativos, proporciona otra justificación del @thm-condicion-suficiente-campo-conservativo en el plano.
+
+## Integrales de superficie de campos vectoriales
+
+Así como la integral de línea de un campo vectorial mide cuánto empuja el campo _a lo largo_ de una curva, la integral de superficie mide cuánto atraviesa el campo una superficie. Si $\mathbf{F}$ es el campo de velocidades de un fluido, esta integral mide el volumen de fluido que atraviesa la superficie por unidad de tiempo, y por eso se le llama _flujo_.
+
+Para definirla necesitamos elegir en cada punto de la superficie un vector normal unitario $\mathbf{n}$ que varíe de forma continua, lo cual se conoce como _orientar_ la superficie. Si la superficie es cerrada, como una esfera, se suele elegir la normal que apunta hacia el exterior.
+
+##
+
+:::{#def-flujo-campo-vectorial}
+## Flujo de un campo vectorial a través de una superficie
+Dado un campo vectorial continuo $\mathbf{F}:D\subseteq\mathbb{R}^3\to\mathbb{R}^3$ y una superficie orientada $S$ contenida en $D$, con vector normal unitario $\mathbf{n}$, el _flujo_ de $\mathbf{F}$ a través de $S$ es la integral de superficie
+
+$$
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS,
+$$
+
+donde $dS$ es el elemento de área de la superficie.
+:::
+
+---
+
+Si la superficie $S$ es la gráfica de una función $z=f(x,y)$ con derivadas parciales continuas sobre una región $R$, el elemento de área es $dS = \sqrt{f'_x(x,y)^2+f'_y(x,y)^2+1}\,dA$, y el vector $(-f'_x, -f'_y, 1)$ es normal a la superficie y apunta hacia arriba. Por tanto, si orientamos la superficie hacia arriba,
+
+$$
+\mathbf{n}\,dS = \frac{(-f'_x, -f'_y, 1)}{\sqrt{f'^2_x+f'^2_y+1}}\sqrt{f'^2_x+f'^2_y+1}\,dA = (-f'_x, -f'_y, 1)\,dA,
+$$
+
+y el flujo puede calcularse mediante la integral doble
+
+$$
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_R \mathbf{F}(x,y,f(x,y))\cdot(-f'_x(x,y), -f'_y(x,y), 1)\,dA.
+$$
+
+---
+
+:::{#exm-flujo-semiesfera}
+Calculemos el flujo del campo radial $\mathbf{F}(x,y,z)=(x,y,z)$ a través de la semiesfera superior de radio $a$ centrada en el origen, orientada hacia el exterior. Esta semiesfera es la gráfica de $f(x,y)=\sqrt{a^2-x^2-y^2}$ sobre el círculo $R$ de radio $a$, y se tiene $f'_x = -\frac{x}{f}$ y $f'_y = -\frac{y}{f}$, de modo que
+
+$$
+\mathbf{F}(x,y,f)\cdot(-f'_x, -f'_y, 1) = \frac{x^2}{f}+\frac{y^2}{f}+f = \frac{x^2+y^2+f^2}{f} = \frac{a^2}{\sqrt{a^2-x^2-y^2}}.
+$$
+
+Pasando a coordenadas polares se tiene
+
+$$
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_0^{2\pi}\int_0^a \frac{a^2}{\sqrt{a^2-r^2}}r\,dr\,d\theta = 2\pi a^2\left[-\sqrt{a^2-r^2}\right]_0^a = 2\pi a^3.
+$$
+
+Este resultado podía preverse, ya que en cada punto de la esfera el campo $\mathbf{F}$ es normal a la superficie con módulo $a$, de modo que $\mathbf{F}\cdot\mathbf{n}=a$, y el flujo es $a$ por el área de la semiesfera, $2\pi a^2$.
+:::
+
+## Teorema de la divergencia
+
+El teorema de la divergencia, también conocido como teorema de Gauss u Ostrogradski, relaciona el flujo de un campo a través de una superficie cerrada con la integral de su divergencia en el sólido que encierra.
+
+:::{#thm-divergencia}
+## Teorema de la divergencia
+Sea $V$ un sólido de $\mathbb{R}^3$ cuya frontera es una superficie cerrada $S$ suave a trozos y orientada hacia el exterior. Si $\mathbf{F}$ es un campo vectorial de clase $C^1$ en un abierto que contiene a $V$, entonces
+
+$$
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_V \operatorname{div}\mathbf{F}\,dV.
+$$
+:::
+
+---
+
+:::{#exm-teorema-divergencia}
+El flujo del campo radial $\mathbf{F}(x,y,z)=(x,y,z)$ a través de la esfera completa de radio $a$ es, por simetría, el doble del obtenido en el ejemplo anterior, es decir, $4\pi a^3$. Aplicando el teorema de la divergencia, como $\operatorname{div}\mathbf{F}=3$, se obtiene lo mismo de forma mucho más sencilla:
+
+$$
+\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_V 3\,dV = 3\cdot\frac{4}{3}\pi a^3 = 4\pi a^3.
+$$
+:::
+
+---
+
+:::{#exm-ley-gauss}
+El campo eléctrico creado por una carga puntual $q$ situada en el origen es $\mathbf{E}(\mathbf{r}) = \frac{q}{4\pi\varepsilon_0}\frac{\mathbf{r}}{|\mathbf{r}|^3}$. Sobre una esfera de radio $a$ centrada en el origen, $\mathbf{E}$ es normal a la superficie y $\mathbf{E}\cdot\mathbf{n} = \frac{q}{4\pi\varepsilon_0 a^2}$, de modo que el flujo es
+
+$$
+\int_S \mathbf{E}\cdot\mathbf{n}\,dS = \frac{q}{4\pi\varepsilon_0 a^2}4\pi a^2 = \frac{q}{\varepsilon_0},
+$$
+
+que no depende del radio de la esfera. Más aún, si $S$ es cualquier otra superficie cerrada que encierra al origen, como $\operatorname{div}\mathbf{E}=0$ fuera del origen (@exm-divergencia), aplicando el teorema de la divergencia a la región comprendida entre $S$ y una pequeña esfera centrada en el origen, se deduce que el flujo a través de $S$ es también $\frac{q}{\varepsilon_0}$.
+
+Esta es la [ley de Gauss](https://es.wikipedia.org/wiki/Ley_de_Gauss) del electromagnetismo: el flujo del campo eléctrico a través de cualquier superficie cerrada es igual a la carga encerrada dividida por $\varepsilon_0$.
+:::
+
+## Teorema de Stokes
+
+El teorema de Stokes generaliza el teorema de Green a superficies en el espacio, relacionando la circulación de un campo a lo largo de una curva cerrada con el flujo de su rotacional a través de cualquier superficie que tenga a esa curva como borde.
+
+:::{#thm-stokes}
+## Teorema de Stokes
+Sea $S$ una superficie orientada, suave a trozos, cuyo borde es una curva cerrada simple $C$ suave a trozos, orientada de manera que, al recorrerla con la cabeza en la dirección de $\mathbf{n}$, la superficie queda a la izquierda. Si $\mathbf{F}$ es un campo vectorial de clase $C^1$ en un abierto que contiene a $S$, entonces
+
+$$
+\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_S (\operatorname{rot}\mathbf{F})\cdot\mathbf{n}\,dS.
+$$
+:::
+
+:::{.callout-note}
+Cuando $S$ es una región plana del plano $XY$ con $\mathbf{n}=\mathbf{k}$, se tiene $(\operatorname{rot}\mathbf{F})\cdot\mathbf{k} = \frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}$ y el teorema de Stokes se reduce al teorema de Green.
+:::
+
+---
+
+:::{#exm-teorema-stokes}
+Consideremos el campo $\mathbf{F}(x,y,z) = (-y, x, 0)$ y la semiesfera superior $S$ de radio $1$ orientada hacia el exterior, cuyo borde es la circunferencia unidad $C$ del plano $XY$ recorrida en sentido antihorario. La circulación a lo largo de $C$, parametrizada por $\mathbf{r}(t) = (\cos(t), \operatorname{sen}(t), 0)$, $t\in[0,2\pi]$, es
+
+$$
+\oint_C \mathbf{F}\cdot d\mathbf{r} = \int_0^{2\pi} (-\operatorname{sen}(t), \cos(t), 0)\cdot(-\operatorname{sen}(t), \cos(t), 0)\,dt = \int_0^{2\pi} 1\,dt = 2\pi.
+$$
+
+Por otro lado, $\operatorname{rot}\mathbf{F} = (0,0,2)$, y usando la fórmula del flujo para la gráfica de $f(x,y)=\sqrt{1-x^2-y^2}$ sobre el círculo unidad $R$,
+
+$$
+\int_S (\operatorname{rot}\mathbf{F})\cdot\mathbf{n}\,dS = \int_R (0,0,2)\cdot(-f'_x, -f'_y, 1)\,dA = \int_R 2\,dA = 2\pi,
+$$
+
+tal y como asegura el teorema de Stokes. Obsérvese que habríamos obtenido el mismo resultado con cualquier otra superficie con el mismo borde, por ejemplo, el propio círculo unidad del plano $XY$.
+:::
+
+##
+
+:::{.callout-tip}
+## Resumen de los teoremas fundamentales
+Los teoremas fundamental de las integrales de línea, de Green, de Stokes y de la divergencia tienen todos la misma estructura que el teorema fundamental del cálculo: la integral de una "derivada" de un campo (gradiente, rotacional o divergencia) sobre una región es igual a la integral del propio campo sobre la frontera de esa región.
+
+| Teorema | Región | Frontera | Derivada |
+|:--|:--|:--|:--|
+| Fundamental del cálculo | Intervalo $[a,b]$ | Puntos $a$ y $b$ | $f'$ |
+| Fundamental de las integrales de línea | Curva $C$ | Extremos de $C$ | $\nabla f$ |
+| Green | Región plana $R$ | Curva cerrada $C$ | $\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}$ |
+| Stokes | Superficie $S$ | Curva cerrada $C$ | $\operatorname{rot}\mathbf{F}$ |
+| Divergencia | Sólido $V$ | Superficie cerrada $S$ | $\operatorname{div}\mathbf{F}$ |
+:::
