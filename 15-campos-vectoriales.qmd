@@ -1008,6 +1008,10 @@ Si la fuerza varía de un punto a otro y la trayectoria es una curva $C$ dada po
 
 Sumando estas aproximaciones y tomando el límite cuando la partición se hace cada vez más fina, se llega a la siguiente definición.
 
+---
+
+![Integral de línea de un campo vectorial: en cada punto de la curva $C$ se suma la componente tangencial $\mathbf{F}\cdot\mathbf{T}$ del campo.](img/campos-vectoriales/integral-linea.svg){width=700}
+
 ##
 
 :::{#def-integral-linea-campo-vectorial}
@@ -1230,6 +1234,10 @@ En particular, si $\mathbf{F}$ es irrotacional en una región sin agujeros, la c
 Así como la integral de línea de un campo vectorial mide cuánto empuja el campo _a lo largo_ de una curva, la integral de superficie mide cuánto atraviesa el campo una superficie. Si $\mathbf{F}$ es el campo de velocidades de un fluido, esta integral mide el volumen de fluido que atraviesa la superficie por unidad de tiempo, y por eso se le llama _flujo_.
 
 Para definirla necesitamos elegir en cada punto de la superficie un vector normal unitario $\mathbf{n}$ que varíe de forma continua, lo cual se conoce como _orientar_ la superficie. Si la superficie es cerrada, como una esfera, se suele elegir la normal que apunta hacia el exterior.
+
+---
+
+![Integral de superficie de un campo vectorial: en cada elemento de área $dS$ de la superficie $S$ se suma la componente normal $\mathbf{F}\cdot\mathbf{n}$ del campo.](img/campos-vectoriales/integral-superficie.svg){width=550}
 
 ##
 

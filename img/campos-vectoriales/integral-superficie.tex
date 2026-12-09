@@ -1,0 +1,60 @@
+% Author: Alfredo Sánchez Alberca (asalber@ceu.es)
+\begin{tikzpicture}
+\begin{axis}[
+    view={125}{25},
+    width=12cm,
+    axis lines=center,
+    xmin=-2.6, xmax=3.0,
+    ymin=-2.6, ymax=3.0,
+    zmin=0, zmax=3.4,
+    xlabel={$x$},
+    ylabel={$y$},
+    zlabel={$z$},
+    every axis x label/.style={at={(axis cs:3.0,0,0)}, anchor=north east},
+    every axis y label/.style={at={(axis cs:0,3.0,0)}, anchor=north west},
+    every axis z label/.style={at={(axis cs:0,0,3.4)}, anchor=south},
+    ticks=none,
+    unit vector ratio=1 1 1,
+    enlargelimits=false,
+    clip=false,
+    color=myblack,
+]
+% Region R in the xy-plane
+\fill[mygray!35] (axis cs:-2.0000,-2.0000,0.0000) -- (axis cs:2.0000,-2.0000,0.0000) -- (axis cs:2.0000,2.0000,0.0000) -- (axis cs:-2.0000,2.0000,0.0000) -- cycle;
+\node[myblack] at (axis cs:1.6000,-1.6000,0.0000) {$R$};
+% Area element dA
+\fill[mygray!90] (axis cs:0.1000,0.1000,0.0000) -- (axis cs:0.7000,0.1000,0.0000) -- (axis cs:0.7000,0.7000,0.0000) -- (axis cs:0.1000,0.7000,0.0000) -- cycle;
+\node[myblack, anchor=north] at (axis cs:0.7000,0.4000,0.0000) {$dA$};
+% Vertical projection lines
+\draw[mygray, dashed] (axis cs:0.1000,0.1000,0.0000) -- (axis cs:0.1000,0.1000,1.9970);
+\draw[mygray, dashed] (axis cs:0.7000,0.1000,0.0000) -- (axis cs:0.7000,0.1000,1.9394);
+\draw[mygray, dashed] (axis cs:0.7000,0.7000,0.0000) -- (axis cs:0.7000,0.7000,1.8530);
+\draw[mygray, dashed] (axis cs:0.1000,0.7000,0.0000) -- (axis cs:0.1000,0.7000,1.9106);
+% Surface S: z=f(x,y)
+\addplot3[surf, shader=interp, opacity=0.75, colormap={azul}{color=(myblue!20) color=(myblue!55)}, domain=-2:2, y domain=-2:2, samples=25] {2.0-0.12*x^2-0.18*y^2};
+\addplot3[myblue, thick, samples=25, domain=-2:2, samples y=0] (x,-2,{2.0-0.12*x^2-0.18*(-2)^2});
+\addplot3[myblue, thick, samples=25, domain=-2:2, samples y=0] (x,2,{2.0-0.12*x^2-0.18*(2)^2});
+\addplot3[myblue, thick, samples=25, domain=-2:2, samples y=0] (-2,x,{2.0-0.12*(-2)^2-0.18*x^2});
+\addplot3[myblue, thick, samples=25, domain=-2:2, samples y=0] (2,x,{2.0-0.12*(2)^2-0.18*x^2});
+\node[myblue] at (axis cs:-1.7000,1.9000,1.3534) {$S$};
+% Surface element dS
+\addplot3[surf, shader=flat, fill=myblue!80!black, draw=myblue!80!black, opacity=0.8, domain=0.1:0.7, y domain=0.1:0.7, samples=4] {2.0-0.12*x^2-0.18*y^2};
+\node[myblue!80!black, anchor=north] at (axis cs:0.7000,0.4000,1.8624) {$dS$};
+% Field F (red) and unit normal n (blue) at several points
+\draw[-stealth, myblue, thick] (axis cs:-1.0000,1.5000,1.4750) -- (axis cs:-1.1653,1.8719,2.1637);
+\draw[-stealth, myred, thick] (axis cs:-1.0000,1.5000,1.4750) -- (axis cs:-0.9650,2.1580,2.3850);
+\draw[-stealth, myblue, thick] (axis cs:1.5000,-1.0000,1.5500) -- (axis cs:1.7567,-1.2567,2.2629);
+\draw[-stealth, myred, thick] (axis cs:1.5000,-1.0000,1.5500) -- (axis cs:1.7100,-0.0620,2.4600);
+\draw[-stealth, myblue, thick] (axis cs:1.6000,1.6000,1.2320) -- (axis cs:1.8526,1.9789,1.8898);
+\draw[-stealth, myred, thick] (axis cs:1.6000,1.6000,1.2320) -- (axis cs:1.6280,2.5492,2.1420);
+% Highlighted point: field, unit normal and normal component
+\draw[mygray, densely dashed] (axis cs:0.5120,1.2148,2.8620) -- (axis cs:0.4968,0.5451,2.9599);
+\draw[-stealth, myblue, thick] (axis cs:0.4000,0.4000,1.9520) -- (axis cs:0.5230,0.5845,3.2330) node[above right] {$\mathbf{n}$};
+\draw[-stealth, mygreen, line width=2.4pt] (axis cs:0.4000,0.4000,1.9520) -- (axis cs:0.4968,0.5451,2.9599);
+\draw[-stealth, myred, thick] (axis cs:0.4000,0.4000,1.9520) -- (axis cs:0.5120,1.2148,2.8620) node[right] {$\mathbf{F}$};
+\node[mygreen, anchor=east, xshift=-3pt, yshift=10pt] at (axis cs:0.4581,0.4871,2.5567) {$(\mathbf{F}\cdot\mathbf{n})\,\mathbf{n}$};
+\fill[myblack] (axis cs:0.4000,0.4000,1.9520) circle (1.2pt);
+\end{axis}
+% Formula
+\node[myblack, anchor=north, yshift=-2mm] at (current axis.south) {$\displaystyle\int_S \mathbf{F}\cdot\mathbf{n}\,dS = \int_R \mathbf{F}(x,y,f(x,y))\cdot(-f'_x, -f'_y, 1)\,dA$};
+\end{tikzpicture}

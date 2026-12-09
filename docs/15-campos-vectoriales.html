@@ -1103,13 +1103,17 @@ x^2+g'(y) = x^2+2y \Rightarrow g'(y) = 2y \Rightarrow g(y) = y^2+C.
 <p>Finalmente, derivando <span class="math inline">\(f(x,y,z)=xyz+y^2+h(z)\)</span> respecto de <span class="math inline">\(z\)</span> e igualando con la tercera componente, <span class="math inline">\(xy+h'(z) = xy+3z^2\)</span>, de donde <span class="math inline">\(h(z)=z^3+C\)</span>.</p>
 <p>Por tanto, <span class="math inline">\(f(x,y,z) = xyz+y^2+z^3+C\)</span>.</p>
 </section></section>
+<section>
 <section id="integrales-de-línea-de-campos-vectoriales" class="title-slide slide level2 center">
 <h2>Integrales de línea de campos vectoriales</h2>
 <p>Si una fuerza constante <span class="math inline">\(\mathbf{F}\)</span> desplaza un objeto a lo largo de un segmento dado por el vector <span class="math inline">\(\mathbf{d}\)</span>, el trabajo realizado es <span class="math inline">\(W=\mathbf{F}\cdot\mathbf{d}\)</span>.</p>
 <p>Si la fuerza varía de un punto a otro y la trayectoria es una curva <span class="math inline">\(C\)</span> dada por una función vectorial suave <span class="math inline">\(\mathbf{r}(t)\)</span>, <span class="math inline">\(t\in[a,b]\)</span>, podemos tomar una partición <span class="math inline">\(\{t_0=a, t_1, \ldots, t_n=b\}\)</span> y aproximar el trabajo sobre cada tramo por <span class="math inline">\(\mathbf{F}(\mathbf{r}(t_i))\cdot\Delta\mathbf{r}_i\)</span>, con <span class="math inline">\(\Delta\mathbf{r}_i = \mathbf{r}(t_i)-\mathbf{r}(t_{i-1}) \approx \mathbf{r}'(t_i)\Delta t_i\)</span>.</p>
 <p>Sumando estas aproximaciones y tomando el límite cuando la partición se hace cada vez más fina, se llega a la siguiente definición.</p>
 </section>
+<section class="slide level3">
 
+
+<img data-src="img/campos-vectoriales/integral-linea.svg" width="700" class="r-stretch quarto-figure-center"><p class="caption">Integral de línea de un campo vectorial: en cada punto de la curva <span class="math inline">\(C\)</span> se suma la componente tangencial <span class="math inline">\(\mathbf{F}\cdot\mathbf{T}\)</span> del campo.</p></section></section>
 <section>
 <section id="section-8" class="title-slide slide level2 center">
 <h2></h2>
@@ -1312,12 +1316,16 @@ A
 <p>El teorema de Green dice que la circulación de un campo a lo largo de la frontera de una región es igual a la integral del rotacional escalar sobre la región.</p>
 <p>En particular, si <span class="math inline">\(\mathbf{F}\)</span> es irrotacional en una región sin agujeros, la circulación a lo largo de cualquier curva cerrada en ella es nula, lo que, por el <a href="#/thm-caracterizacion-campos-conservativos" class="quarto-xref">Teorema&nbsp;11</a>, proporciona otra justificación del <a href="#/thm-condicion-suficiente-campo-conservativo" class="quarto-xref">Teorema&nbsp;9</a> en el plano.</p>
 </section></section>
+<section>
 <section id="integrales-de-superficie-de-campos-vectoriales" class="title-slide slide level2 center">
 <h2>Integrales de superficie de campos vectoriales</h2>
 <p>Así como la integral de línea de un campo vectorial mide cuánto empuja el campo <em>a lo largo</em> de una curva, la integral de superficie mide cuánto atraviesa el campo una superficie. Si <span class="math inline">\(\mathbf{F}\)</span> es el campo de velocidades de un fluido, esta integral mide el volumen de fluido que atraviesa la superficie por unidad de tiempo, y por eso se le llama <em>flujo</em>.</p>
 <p>Para definirla necesitamos elegir en cada punto de la superficie un vector normal unitario <span class="math inline">\(\mathbf{n}\)</span> que varíe de forma continua, lo cual se conoce como <em>orientar</em> la superficie. Si la superficie es cerrada, como una esfera, se suele elegir la normal que apunta hacia el exterior.</p>
 </section>
+<section class="slide level3">
 
+
+<img data-src="img/campos-vectoriales/integral-superficie.svg" width="550" class="r-stretch quarto-figure-center"><p class="caption">Integral de superficie de un campo vectorial: en cada elemento de área <span class="math inline">\(dS\)</span> de la superficie <span class="math inline">\(S\)</span> se suma la componente normal <span class="math inline">\(\mathbf{F}\cdot\mathbf{n}\)</span> del campo.</p></section></section>
 <section>
 <section id="section-11" class="title-slide slide level2 center">
 <h2></h2>
